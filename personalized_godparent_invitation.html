@@ -52,7 +52,7 @@
       <button type="submit">Personalize</button>
     </form>
     <article class="letter" id="letter">
-      <p class="salutation" id="salutation">Dear special person,</p>
+      <p class="salutation" id="salutation">Dear po special person,</p>
       <p>As I begin my journey of faith through the Sacrament of Baptism, Mommy and Daddy would love to have you as one of the special people in my life.</p>
       <p>We know that being a godparent is more than just a title. It's a promise to guide me, pray for me, teach me about God's love, and be there as I grow.</p>
     </article>
@@ -65,7 +65,7 @@
     const note = document.getElementById('note');
     function setName(name) {
       const clean = (name || '').trim();
-      salutation.textContent = clean ? 'Dear ' + clean + ',' : 'Dear special person,';
+      salutation.textContent = clean ? 'Dear po ' + clean + ',' : 'Dear po special person,';
       input.value = clean;
       document.title = clean ? 'A Special Invitation for ' + clean : 'A Special Baptism Invitation';
     }

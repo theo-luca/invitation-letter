@@ -427,7 +427,7 @@
            ======================================================= -->
       <section id="page-2" class="story-page flex-col items-center justify-center w-full my-auto">
         <h2 id="p2-salutation" data-typing class="font-script text-4xl sm:text-5xl text-navyScript leading-tight mb-3">
-          Dear Tito Kevin John Javellana,
+          Dear po Tito Kevin John Javellana,
         </h2>
 
         <!-- Portrait frame -->
@@ -493,7 +493,7 @@
            ======================================================= -->
       <section id="page-3" class="story-page flex-col items-center justify-center w-full my-auto">
         <h2 id="p3-salutation" data-typing class="font-script text-4xl sm:text-5xl text-navyScript leading-tight mb-4">
-          Dear Kevin John Javellana,
+          Dear po Kevin John Javellana,
         </h2>
 
         <p data-typing class="font-serifBody text-sm sm:text-base leading-relaxed text-serifInk max-w-[340px]">
@@ -510,7 +510,7 @@
            ======================================================= -->
       <section id="page-4" class="story-page flex-col items-center justify-center w-full my-auto">
         <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#588EC0] mb-1">With Love & Blessing</span>
-        <p class="font-serifCap text-xs sm:text-sm font-bold tracking-[0.12em] text-navyScript mb-1">Dear Tito Kevin John Javellana,</p>
+        <p class="font-serifCap text-xs sm:text-sm font-bold tracking-[0.12em] text-navyScript mb-1">Dear po Tito Kevin John Javellana,</p>
 
         <h2 id="p4-big-question" data-typing class="font-script text-4xl sm:text-5xl text-navyScript leading-tight">
           Will You Be My Ninong?
@@ -575,7 +575,7 @@
         </div>
         <div>
           <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Salutation (Page 2)</label>
-          <input type="text" id="cust-salutation" value="Dear Tito Kevin John Javellana," placeholder="e.g., Dear Ninang," class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navyScript outline-none text-sm font-bold text-navyScript" />
+          <input type="text" id="cust-salutation" value="Dear po Tito Kevin John Javellana," placeholder="e.g., Dear po Ninang," class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navyScript outline-none text-sm font-bold text-navyScript" />
         </div>
       </div>
 
@@ -874,12 +874,12 @@
 
       // 2. Celebrant Name & Salutation
       const nameVal = document.getElementById('cust-name').value.trim() || 'Theo Luca';
-      const salutationVal = document.getElementById('cust-salutation').value.trim() || 'Dear Tito Kevin John Javellana,';
+      const salutationVal = document.getElementById('cust-salutation').value.trim() || 'Dear po Tito Kevin John Javellana,';
       document.getElementById('p1-celebrant-name').textContent = nameVal;
       document.getElementById('p2-celebrant-name').textContent = nameVal.toUpperCase();
       document.getElementById('p2-salutation').textContent = salutationVal;
       document.getElementById('p3-salutation').textContent =
-        salutationVal.replace(/^Dear\s+(?:Tito|Tita)\s+/i, 'Dear ');
+        salutationVal.replace(/^Dear\s+(?:po\s+)?(?:Tito|Tita)\s+/i, 'Dear po ');
 
       // 3. Big Question
       document.getElementById('p4-big-question').textContent =

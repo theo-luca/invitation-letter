@@ -423,7 +423,7 @@
            ======================================================= -->
       <section id="page-2" class="story-page flex-col items-center justify-center w-full my-auto">
         <h2 id="p2-salutation" data-typing class="font-script text-4xl sm:text-5xl text-navyScript leading-tight mb-3">
-          Dear Tita / Tito,
+          Dear po Tita / Tito,
         </h2>
 
         <!-- Portrait frame -->
@@ -529,7 +529,7 @@
         </div>
         <div>
           <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Salutation (Page 2)</label>
-          <input type="text" id="cust-salutation" value="Dear Tita / Tito," placeholder="e.g., Dear Ninang," class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navyScript outline-none text-sm font-bold text-navyScript" />
+          <input type="text" id="cust-salutation" value="Dear po Tita / Tito," placeholder="e.g., Dear po Ninang," class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navyScript outline-none text-sm font-bold text-navyScript" />
         </div>
       </div>
 
@@ -811,7 +811,7 @@
 
       // 1. Celebrant Name & Salutation
       const nameVal = document.getElementById('cust-name').value.trim() || 'Theo Luca';
-      const salutationVal = document.getElementById('cust-salutation').value.trim() || 'Dear Tita / Tito,';
+      const salutationVal = document.getElementById('cust-salutation').value.trim() || 'Dear po Tita / Tito,';
       document.getElementById('p1-celebrant-name').textContent = nameVal;
       document.getElementById('p2-celebrant-name').textContent = nameVal.toUpperCase();
       document.getElementById('p2-salutation').textContent = salutationVal;
