@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Have a Letter — Christening & Godparent Storybook Invitation</title>
+  <link rel="canonical" href="https://theo-luca.github.io/invitation-letter/individual_invitations/share_jason_otero.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Theo Luca's Invitation" />
+  <meta property="og:title" content="Theo Luca's Christening Invitation for Jason Otero" />
+  <meta property="og:description" content="A personal Christening invitation for Jason Otero from Theo Luca." />
+  <meta property="og:url" content="https://theo-luca.github.io/invitation-letter/individual_invitations/share_jason_otero.html" />
+  <meta property="og:image" content="https://theo-luca.github.io/invitation-letter/baby1.png?preview=share3_jason_otero" />
+  <meta property="og:image:secure_url" content="https://theo-luca.github.io/invitation-letter/baby1.png?preview=share3_jason_otero" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="411" />
+  <meta property="og:image:height" content="412" />
+  <meta property="og:image:alt" content="Theo Luca smiling outdoors with a pink balloon" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Theo Luca's Christening Invitation for Jason Otero" />
+  <meta name="twitter:description" content="A personal Christening invitation for Jason Otero from Theo Luca." />
+  <meta name="twitter:image" content="https://theo-luca.github.io/invitation-letter/baby1.png?preview=share3_jason_otero" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Cinzel (Serif Caps), Great Vibes (Flowing Script), Nunito (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            skyWashLight: '#EBF6FE',
+            skyWashMid: '#D5ECFC',
+            skyWashDeep: '#B8DDF8',
+            cardIce: '#F5FAFF',
+            frameBlue: '#88BBE4',
+            navyScript: '#15466E',
+            serifInk: '#243B4E',
+            goldLight: '#F3DC86',
+            goldMid: '#D4AF37',
+            goldDark: '#9E7B1C',
+          },
+          fontFamily: {
+            serifCap: ['Cinzel', 'Cormorant Garamond', 'serif'],
+            serifBody: ['Cormorant Garamond', 'serif'],
+            script: ['Great Vibes', 'cursive'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          animation: {
+            'float-gentle': 'floatGentle 6s ease-in-out infinite',
+            'float-delayed': 'floatGentle 7s ease-in-out 2s infinite',
+            'twinkle-star': 'twinkleStar 3.2s ease-in-out infinite',
+            'pulse-seal': 'pulseSeal 2.4s ease-in-out infinite',
+          },
+          keyframes: {
+            floatGentle: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-7px) rotate(1deg)' },
+            },
+            twinkleStar: {
+              '0%, 100%': { opacity: '0.95', transform: 'scale(1)' },
+              '50%': { opacity: '0.4', transform: 'scale(0.8)' },
+            },
+            pulseSeal: {
+              '0%, 100%': { transform: 'scale(1)', filter: 'drop-shadow(0 4px 10px rgba(90, 148, 200, 0.35))' },
+              '50%': { transform: 'scale(1.06)', filter: 'drop-shadow(0 6px 16px rgba(90, 148, 200, 0.6))' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Watercolor Sky Canvas Background */
+    body {
+      background: linear-gradient(180deg, #D8EEFD 0%, #C6E5FB 48%, #B7DDF9 100%);
+      min-height: 100vh;
+    }
+
+    /* Ornate Luxury Stationery Card Shadow */
+    .stationery-card {
+      box-shadow:
+        0 24px 60px -12px rgba(27, 73, 101, 0.22),
+        0 8px 24px -6px rgba(90, 148, 200, 0.18),
+        inset 0 0 40px rgba(255, 255, 255, 0.8);
+    }
+
+    #storybook-card {
+      position: relative;
+      z-index: 10;
+      background-image: url("background.png");
+      background-position: center;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    @media (min-width: 640px) {
+      body.flex { height: 100dvh; min-height: 100dvh; padding: 0; overflow: hidden; }
+      #storybook-card { height: min(780px, calc(100dvh - 2rem)); min-height: 0; }
+    }
+
+    /* Page Transition Animations */
+    .story-page {
+      display: none;
+      animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .story-page.active {
+      display: flex;
+    }
+
+    .storybook-content {
+      touch-action: pan-y;
+      scrollbar-width: none;
+    }
+    .storybook-content::-webkit-scrollbar { display: none; }
+
+    @media (max-width: 639px) {
+      body.flex { display: block; min-height: 100svh; height: 100svh; overflow: hidden; }
+      body > header { position: fixed; inset: 0 0 auto; z-index: 60; width: 100%; max-width: none; margin: 0; padding-top: calc(0.5rem + env(safe-area-inset-top)); }
+      #storybook-card { position: fixed; inset: 0; z-index: 0; width: 100vw; height: 100svh; min-height: 100svh; max-width: none; border: 0; border-radius: 0; }
+      body > footer { position: fixed; inset: auto 0 0; z-index: 60; width: 100%; max-width: none; margin: 0; padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+      .storybook-content { box-sizing: border-box; width: 100%; padding-left: clamp(1rem, 5vw, 1.25rem); padding-right: clamp(1rem, 5vw, 1.25rem); padding-top: 9rem; padding-bottom: 7rem; }
+      .story-page { box-sizing: border-box; width: 100%; min-width: 0; }
+      .story-page :is(h1, h2, h3, p, span, a, div) { min-width: 0; overflow-wrap: anywhere; }
+      #page-1 > p:first-child { margin-bottom: 1rem; font-size: clamp(0.8rem, 4vw, 1rem); letter-spacing: 0.1em; }
+      #wax-envelope-btn { width: min(46vw, 10rem); height: min(35vw, 7.5rem); border-radius: 0.9rem; }
+      #page-1 > span { margin-top: 0.5rem; font-size: 9px; letter-spacing: 0.12em; }
+      #page-1 > p:nth-of-type(2) { margin-top: 1rem; font-size: 0.75rem; letter-spacing: 0.14em; }
+      #p1-celebrant-name { box-sizing: border-box; max-width: 92vw; margin-top: 0.25rem; font-size: clamp(2.5rem, 13vw, 3.75rem); line-height: 1.05; }
+      #page-2 { padding-top: 3rem; }
+      #page-3 { padding-inline: 0.25rem; }
+      #poem-container { box-sizing: border-box; width: 100%; max-width: 20rem; margin-inline: auto; padding-inline: 0.5rem; font-size: clamp(10px, 3vw, 11px) !important; line-height: 1.42 !important; letter-spacing: 0.015em !important; text-align: center; overflow-wrap: normal; }
+      #poem-container p { box-sizing: border-box; width: 100%; max-width: 100%; margin-top: 0.7rem !important; white-space: normal; overflow-wrap: break-word; }
+      #page-2 > p[data-typing] { box-sizing: border-box; width: 100%; max-width: min(100%, 19rem); font-size: clamp(10px, 3vw, 11px) !important; line-height: 1.4; letter-spacing: 0.04em; text-wrap: balance; overflow-wrap: anywhere; }
+      #p2-salutation { box-sizing: border-box; width: 100%; max-width: 100%; font-size: clamp(0.95rem, 4.8vw, 1.25rem) !important; line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; }
+      #p4-big-question { box-sizing: border-box; width: 100%; max-width: 100%; font-size: clamp(1.2rem, 5.2vw, 1.7rem) !important; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Wax Envelope Opening Flap Animation */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .envelope-opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Custom Scrollbar inside card content if needed on small viewports */
+    .card-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .card-scroll::-webkit-scrollbar-thumb {
+      background: #B8DDF8;
+      border-radius: 9999px;
+    }
+
+    /* Celebration Canvas */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+      #page-loader { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(180deg, #EAF6FD 0%, #D5ECFC 52%, #C4E2F7 100%); color: #15466E; font-family: 'Nunito', Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 1; visibility: visible; transition: opacity 240ms ease, visibility 240ms ease; }
+    #page-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    #page-loader .loader-spinner { width: 38px; height: 38px; border: 3px solid rgba(21, 70, 110, 0.18); border-top-color: #477DAA; border-radius: 50%; animation: invitationLoaderSpin 800ms linear infinite; }
+    @keyframes invitationLoaderSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #page-loader .loader-spinner { animation-duration: 2s; } }
+  </style>
+</head>
+<body class="font-sans text-serifInk antialiased selection:bg-skyWashMid selection:text-navyScript flex flex-col items-center justify-center min-h-screen py-0 px-0 sm:py-4 sm:px-4">
+  <div id="page-loader" role="status" aria-live="polite"><span class="loader-spinner" aria-hidden="true"></span><span>Preparing your invitation</span></div>
+
+  <!-- Gentle Golden Star & Pastel Balloon Celebration Canvas -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- Soft desktop-only clouds frame the full invitation card -->
+  <div class="hidden sm:block fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <img src="cloud.png" alt="" class="absolute -left-8 top-[12%] w-52 opacity-50" />
+    <img src="cloud.png" alt="" class="absolute -right-8 top-[24%] w-48 opacity-45" />
+    <img src="cloud.png" alt="" class="absolute left-[8%] -bottom-12 w-56 opacity-50" />
+    <img src="cloud.png" alt="" class="absolute right-[7%] -bottom-10 w-52 opacity-45" />
+  </div>
+
+  <!-- =========================================================
+       MAIN VERTICAL 5x7 STATIONERY CARD CONTAINER
+       ========================================================= -->
+  <main id="storybook-card" class="relative w-full max-w-none min-h-[740px] sm:max-w-[540px] sm:min-h-[780px] sm:rounded-[28px] stationery-card overflow-hidden flex flex-col justify-between bg-gradient-to-b from-[#D5ECFC] via-[#E4F3FE] to-[#CCE7FB] border-0 sm:border-2 border-white/90">
+
+    <!-- =========================================================
+         PERSISTENT ORNATE SCALLOPED ARCHED INNER FRAME (SVG)
+         ========================================================= -->
+    <div class="absolute inset-0 pointer-events-none z-10" aria-hidden="true">
+      <svg viewBox="0 0 540 780" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" preserveAspectRatio="none">
+        <defs>
+          <!-- Metallic Gold Gradient for Cross / Crown -->
+          <linearGradient id="metallicGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F7E396" />
+            <stop offset="45%" stop-color="#D4AF37" />
+            <stop offset="75%" stop-color="#AA8219" />
+            <stop offset="100%" stop-color="#EAD078" />
+          </linearGradient>
+
+          <!-- Satin Blue Ribbon Gradient -->
+          <linearGradient id="satinBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#B9DDFB" />
+            <stop offset="50%" stop-color="#7BB3E2" />
+            <stop offset="100%" stop-color="#5893C7" />
+          </linearGradient>
+
+          <!-- Soft Drop Shadow -->
+          <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#275B87" flood-opacity="0.16" />
+          </filter>
+        </defs>
+
+        <g transform="translate(270 0) scale(1.25 1) translate(-270 0)">
+        <!-- OUTER ORNATE SCALLOPED ARCHED PANEL (Ice White #F5FAFF) -->
+        <path d="
+          M 270 72
+          C 305 72, 332 90, 344 114
+          C 374 114, 396 134, 402 158
+          C 432 162, 454 184, 454 214
+          L 454 626
+          C 454 656, 432 678, 402 682
+          C 396 704, 374 720, 344 720
+          C 324 736, 298 746, 270 746
+          C 242 746, 216 736, 196 720
+          C 166 720, 144 704, 138 682
+          C 108 678, 86 656, 86 626
+          L 86 214
+          C 86 184, 108 162, 138 158
+          C 144 134, 166 114, 196 114
+          C 208 90, 235 72, 270 72 Z"
+          fill="#F5FAFF" fill-opacity="0.58" stroke="#7FB5E2" stroke-width="2.5" filter="url(#softDrop)" />
+
+        <!-- INNER DELICATE DASHED STITCHING LINE -->
+        <path d="
+          M 270 84
+          C 300 84, 324 100, 336 123
+          C 363 123, 383 141, 389 164
+          C 416 168, 438 188, 438 216
+          L 438 624
+          C 438 652, 416 672, 389 676
+          C 383 696, 363 710, 336 710
+          C 318 724, 295 733, 270 733
+          C 245 733, 222 724, 204 710
+          C 177 710, 157 696, 151 676
+          C 124 672, 102 652, 102 624
+          L 102 216
+          C 102 188, 124 168, 151 164
+          C 157 141, 177 123, 204 123
+          C 216 100, 240 84, 270 84 Z"
+          fill="none" stroke="#88BBE4" stroke-width="1.4" stroke-dasharray="5 4" />
+        </g>
+
+        <!-- SATIN BABY-BLUE RIBBON BOW AT TOP CREST -->
+        <g transform="translate(270, 74)" filter="url(#softDrop)">
+          <!-- Left Ribbon Tail -->
+          <path d="M-4 4 L-26 24 L-17 26 L-14 33 L0 10 Z" fill="url(#satinBlue)" stroke="#558EC2" stroke-width="1" />
+          <!-- Right Ribbon Tail -->
+          <path d="M4 4 L26 24 L17 26 L14 33 L0 10 Z" fill="url(#satinBlue)" stroke="#558EC2" stroke-width="1" />
+          <!-- Left Bow Loop -->
+          <path d="M-3 2 C-18 -14, -34 -8, -28 6 C-23 16, -8 10, -3 5 Z" fill="url(#satinBlue)" stroke="#558EC2" stroke-width="1.2" />
+          <!-- Right Bow Loop -->
+          <path d="M3 2 C18 -14, 34 -8, 28 6 C23 16, 8 10, 3 5 Z" fill="url(#satinBlue)" stroke="#558EC2" stroke-width="1.2" />
+          <!-- Center Knot -->
+          <rect x="-6" y="-4" width="12" height="12" rx="4" fill="#9BCBF2" stroke="#558EC2" stroke-width="1.2" />
+        </g>
+
+        <!-- TOP-CENTER EMBLEM: METALLIC GOLD CROSS (Christening Mode) -->
+        <g id="emblem-cross" transform="translate(270, 145)" filter="url(#softDrop)">
+          <path d="M-4 -24 H4 V-8 H18 V0 H4 V30 H-4 V0 H-18 V-8 H-4 Z" fill="url(#metallicGold)" stroke="#9A7616" stroke-width="0.9" />
+          <line x1="0" y1="-21" x2="0" y2="27" stroke="#FFF6CC" stroke-width="1" stroke-opacity="0.7" />
+        </g>
+
+        <!-- TOP-CENTER EMBLEM: METALLIC GOLD CROWN (1st Birthday Mode - hidden by default) -->
+        <g id="emblem-crown" transform="translate(270, 148)" filter="url(#softDrop)" style="display: none;">
+          <path d="M-22 14 L-26 -8 L-11 4 L0 -14 L11 4 L26 -8 L22 14 Z" fill="url(#metallicGold)" stroke="#9A7616" stroke-width="1" />
+          <rect x="-22" y="14" width="44" height="5" rx="2" fill="url(#metallicGold)" stroke="#9A7616" stroke-width="0.9" />
+          <circle cx="-26" cy="-10" r="2.5" fill="#FFF3B8" />
+          <circle cx="0" cy="-16" r="3" fill="#FFF3B8" />
+          <circle cx="26" cy="-10" r="2.5" fill="#FFF3B8" />
+        </g>
+
+        <!-- SCATTERED PASTEL YELLOW TWINKLING STARS -->
+        <g fill="#FDE68A" stroke="#FCD34D" stroke-width="0.6">
+          <path d="M195 42 l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" />
+          <path d="M235 24 l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" />
+          <path d="M35 235 l3 6 6.6 1-4.8 4.6 1.1 6.6-5.9-3.1-5.9 3.1 1.1-6.6-4.8-4.6 6.6-1z" />
+          <path d="M40 365 l3 6 6.6 1-4.8 4.6 1.1 6.6-5.9-3.1-5.9 3.1 1.1-6.6-4.8-4.6 6.6-1z" />
+          <path d="M510 155 l2.8 5.6 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2-4.5-4.4 6.2-.9z" />
+          <path d="M498 280 l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" />
+          <path d="M495 420 l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" />
+          <path d="M425 655 l3 6 6.6 1-4.8 4.6 1.1 6.6-5.9-3.1-5.9 3.1 1.1-6.6-4.8-4.6 6.6-1z" />
+          <path d="M180 680 l2.8 5.6 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2-4.5-4.4 6.2-.9z" />
+          <path d="M335 730 l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" />
+        </g>
+
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         CORNER SVG WATERCOLOR ILLUSTRATIONS (Matching Reference!)
+         ========================================================= -->
+
+    <!-- Balloon images spaced along the card edges -->
+    <div class="absolute top-2 -right-4 w-28 sm:w-36 z-[1] pointer-events-none animate-float-gentle" aria-hidden="true">
+      <img src="balloon.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute -top-8 -left-8 w-32 sm:w-40 z-0 pointer-events-none opacity-75" aria-hidden="true">
+      <img src="cloud.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute -top-10 left-[34%] w-32 sm:w-40 z-0 pointer-events-none opacity-60" aria-hidden="true">
+      <img src="cloud.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute top-[36%] -left-10 w-32 sm:w-40 z-0 pointer-events-none opacity-60" aria-hidden="true">
+      <img src="cloud.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute top-[48%] -right-10 w-28 sm:w-36 z-0 pointer-events-none opacity-60" aria-hidden="true">
+      <img src="cloud.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute top-[68%] -right-10 w-32 sm:w-40 z-0 pointer-events-none opacity-60" aria-hidden="true">
+      <img src="cloud.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute -bottom-10 -left-6 w-36 sm:w-44 z-0 pointer-events-none opacity-70" aria-hidden="true">
+      <img src="cloud.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute -bottom-10 left-[30%] w-32 sm:w-40 z-0 pointer-events-none opacity-65" aria-hidden="true">
+      <img src="cloud.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute -bottom-10 -right-8 w-36 sm:w-44 z-0 pointer-events-none opacity-70" aria-hidden="true">
+      <img src="cloud.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute top-0 -left-16 w-52 sm:w-60 z-[1] pointer-events-none animate-float-delayed" aria-hidden="true">
+      <img src="hotair.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute top-[42%] -right-3 w-24 sm:w-28 z-[1] pointer-events-none animate-float-gentle opacity-75" aria-hidden="true">
+      <img src="hotair.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute top-[38%] -left-3 w-16 sm:w-20 z-[1] pointer-events-none animate-float-delayed opacity-75" aria-hidden="true">
+      <img src="balloon.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute bottom-20 left-[38%] w-20 sm:w-24 z-[1] pointer-events-none animate-float-gentle opacity-80" aria-hidden="true">
+      <img src="balloon.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <div class="absolute bottom-[26%] -right-2 w-16 sm:w-20 z-[1] pointer-events-none animate-float-delayed opacity-70" aria-hidden="true">
+      <img src="balloon.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <!-- 4. BOTTOM-LEFT: Teddy Bear Image -->
+    <div class="absolute bottom-3 left-3 w-20 sm:w-40 z-[35] pointer-events-none animate-float-gentle" aria-hidden="true">
+      <img src="teddy.png" alt="" class="block w-full h-auto" />
+    </div>
+
+    <!-- =========================================================
+         STORYBOOK MULTI-PAGE INNER CONTENT AREA (Z-30)
+         ========================================================= -->
+    <div id="storybook-content" class="storybook-content relative z-30 flex-1 flex flex-col justify-center items-center px-5 sm:px-20 pt-36 sm:pt-44 pb-28 sm:pb-24 text-center card-scroll overflow-y-auto">
+
+      <!-- =======================================================
+           PAGE 1: COVER ("YOU HAVE A LETTER FROM...")
+           Matches image_35a298.jpg
+           ======================================================= -->
+      <section id="page-1" class="story-page active flex-col items-center justify-center w-full my-auto">
+        <p data-typing class="font-serifCap text-lg sm:text-xl tracking-[0.14em] text-serifInk font-semibold uppercase mb-6">
+          YOU HAVE A LETTER
+        </p>
+
+        <!-- Interactive envelope image -->
+        <button id="wax-envelope-btn" onclick="openWaxEnvelope()" class="group relative w-64 sm:w-72 h-40 sm:h-44 rounded-2xl shadow-xl overflow-hidden cursor-pointer transition-transform duration-300 hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-frameBlue/50" aria-label="Open the sealed invitation">
+          <img src="envelope-letter.png" alt="Navy blue envelope sealed with a gold wax seal" class="absolute inset-0 w-full h-full object-cover" />
+        </button>
+
+        <span class="mt-2.5 text-[11px] font-bold uppercase tracking-widest text-[#588EC0] animate-bounce">
+          Swipe Up to Open Your Letter
+        </span>
+
+        <p class="mt-6 font-serifCap text-sm sm:text-base tracking-[0.18em] text-serifInk font-semibold uppercase">
+          FROM BABY
+        </p>
+
+        <!-- Celebrant Name in Flowing Script -->
+        <h1 id="p1-celebrant-name" data-typing class="w-full text-center font-script text-6xl sm:text-7xl text-navyScript mt-1 leading-none drop-shadow-sm">
+          Theo Luca
+        </h1>
+      </section>
+
+      <!-- =======================================================
+           PAGE 2: PERSONAL GREETING & PORTRAIT FRAME
+           Matches image_35a57b.jpg
+           ======================================================= -->
+      <section id="page-2" class="story-page flex-col items-center justify-center w-full my-auto">
+        <h2 id="p2-salutation" data-typing class="font-script text-4xl sm:text-5xl text-navyScript leading-tight mb-3">
+          Dear Tito Jason Otero,
+        </h2>
+
+        <!-- Portrait frame -->
+        <div class="relative mt-2 group">
+          <div class="relative isolate overflow-hidden w-[min(90vw,16rem)] h-[min(84vw,18rem)] sm:w-64 sm:h-72 bg-[#D5ECFC] bg-cover bg-center flex items-center justify-center rounded-2xl shadow-inner" style="background-image: url('background.png');">
+
+            <!-- Baby portrait -->
+            <img id="baby-photo-preview" src="baby.png" alt="Baby Portrait" class="absolute inset-0 z-20 w-full h-full scale-110 object-cover p-0 bg-transparent opacity-95 rounded-2xl" style="filter: drop-shadow(0 8px 10px rgba(21, 70, 110, 0.4));" />
+            <div class="absolute inset-0 z-30 box-border rounded-2xl border border-[#A9C7DF] pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute inset-1.5 z-30 pointer-events-none" aria-hidden="true">
+              <svg class="absolute top-0 left-0 w-5 h-5 drop-shadow-sm" viewBox="0 0 24 24" fill="none">
+                <path d="M3 21V10Q3 3 10 3h11M3 14l4-4m-4 8 7-7" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10 3v5m-2.5-2.5h5" stroke="#F7E7A8" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              <svg class="absolute top-0 right-0 w-5 h-5 -scale-x-100 drop-shadow-sm" viewBox="0 0 24 24" fill="none">
+                <path d="M3 21V10Q3 3 10 3h11M3 14l4-4m-4 8 7-7" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10 3v5m-2.5-2.5h5" stroke="#F7E7A8" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              <svg class="absolute bottom-0 left-0 w-5 h-5 -scale-y-100 drop-shadow-sm" viewBox="0 0 24 24" fill="none">
+                <path d="M3 21V10Q3 3 10 3h11M3 14l4-4m-4 8 7-7" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10 3v5m-2.5-2.5h5" stroke="#F7E7A8" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              <svg class="absolute bottom-0 right-0 w-5 h-5 scale-[-1] drop-shadow-sm" viewBox="0 0 24 24" fill="none">
+                <path d="M3 21V10Q3 3 10 3h11M3 14l4-4m-4 8 7-7" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10 3v5m-2.5-2.5h5" stroke="#F7E7A8" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- Cute Illustrated Bear-Hood Baby Placeholder (Default) -->
+            <div id="baby-photo-placeholder" class="hidden relative z-10 w-full h-full flex flex-col items-center justify-end pt-3 px-2 select-none">
+              <svg viewBox="0 0 180 205" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Knit Bear Romper Body -->
+                <path d="M55 112 C55 96, 125 96, 125 112 L132 168 C132 175, 48 175, 48 168 Z" fill="#C9A882" stroke="#9C7A54" stroke-width="1.5" />
+                <!-- Knit Texture Lines -->
+                <path d="M62 120 H118 M60 132 H120 M58 144 H122 M56 156 H124" stroke="#A88660" stroke-width="1.2" stroke-dasharray="4 4" />
+
+                <!-- Baby Chubby Arms & Legs -->
+                <ellipse cx="46" cy="134" rx="10" ry="18" transform="rotate(15 46 134)" fill="#F9D5BD" stroke="#D9A78B" stroke-width="1.2" />
+                <ellipse cx="134" cy="134" rx="10" ry="18" transform="rotate(-15 134 134)" fill="#F9D5BD" stroke="#D9A78B" stroke-width="1.2" />
+                <ellipse cx="70" cy="184" rx="11" ry="16" fill="#F9D5BD" stroke="#D9A78B" stroke-width="1.2" />
+                <ellipse cx="110" cy="184" rx="11" ry="16" fill="#F9D5BD" stroke="#D9A78B" stroke-width="1.2" />
+
+                <!-- Mini Knit Teddy Companion Held by Baby -->
+                <circle cx="52" cy="122" r="11" fill="#D5B48E" stroke="#9C7A54" stroke-width="1.2" />
+                <circle cx="44" cy="113" r="4" fill="#D5B48E" stroke="#9C7A54" stroke-width="1" />
+                <circle cx="60" cy="113" r="4" fill="#D5B48E" stroke="#9C7A54" stroke-width="1" />
+                <circle cx="49" cy="121" r="1.5" fill="#3B2516" />
+                <circle cx="55" cy="121" r="1.5" fill="#3B2516" />
+
+                <!-- Knit Bear Bonnet Ears -->
+                <circle cx="56" cy="40" r="13" fill="#C9A882" stroke="#9C7A54" stroke-width="1.5" />
+                <circle cx="124" cy="40" r="13" fill="#C9A882" stroke="#9C7A54" stroke-width="1.5" />
+
+                <!-- Knit Bear Bonnet Hood -->
+                <circle cx="90" cy="68" r="38" fill="#C9A882" stroke="#9C7A54" stroke-width="1.5" />
+                <!-- Smiling Baby Face -->
+                <circle cx="90" cy="72" r="28" fill="#FBE0CE" />
+                <!-- Happy Eyes -->
+                <circle cx="79" cy="68" r="3" fill="#3B2516" />
+                <circle cx="78" cy="67" r="1" fill="#FFFFFF" />
+                <circle cx="101" cy="68" r="3" fill="#3B2516" />
+                <circle cx="100" cy="67" r="1" fill="#FFFFFF" />
+                <!-- Rosy Cheeks & Happy Smile -->
+                <ellipse cx="73" cy="75" rx="4.5" ry="2.8" fill="#F4978E" fill-opacity="0.5" />
+                <ellipse cx="107" cy="75" rx="4.5" ry="2.8" fill="#F4978E" fill-opacity="0.5" />
+                <path d="M83 80 Q90 88 97 80 Z" fill="#E07A7A" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <p data-typing class="mt-4 font-serifCap text-xs sm:text-sm tracking-[0.12em] leading-relaxed text-serifInk font-semibold uppercase max-w-[310px]">
+          HELLO! IT'S ME, <span id="p2-celebrant-name" class="text-navyScript font-bold">Theo Luca</span><br />
+          AND I HAVE A VERY SPECIAL<br />
+          QUESTION I'D LOVE<br />
+          TO ASK YOU.
+        </p>
+      </section>
+
+      <!-- =======================================================
+           PAGE 3: THE BIG QUESTION
+           ======================================================= -->
+      <section id="page-3" class="story-page flex-col items-center justify-center w-full my-auto">
+        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#588EC0] mb-1">With Love & Blessing</span>
+        <p class="font-serifCap text-xs sm:text-sm font-bold tracking-[0.12em] text-navyScript mb-1">Dear Tito Jason Otero,</p>
+
+        <h2 id="p4-big-question" data-typing class="font-script text-4xl sm:text-5xl text-navyScript leading-tight">
+          Will You Be My Ninong?
+        </h2>
+      </section>
+
+    </div>
+
+    <!-- Subtle Watermark Footer Inside Card -->
+    <div class="relative z-30 pb-3 text-center pointer-events-none">
+      <span class="text-[10px] tracking-widest uppercase text-[#6D9CC4]/75 font-serifCap">
+        
+      </span>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       SLIDE-OVER CUSTOMIZER DRAWER
+       ========================================================= -->
+  <div id="customizer-backdrop" onclick="closeCustomizer()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+
+  <aside id="customizer-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-4 bg-gradient-to-r from-[#D5ECFC] to-[#EBF6FE] border-b border-frameBlue/40 flex items-center justify-between">
+      <div>
+        <h2 class="font-serifCap text-base font-bold text-navyScript">Customize Storybook Card</h2>
+        <p class="text-xs text-slate-600">Personalize every page of your keepsake invitation</p>
+      </div>
+      <button onclick="closeCustomizer()" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-navyScript font-bold flex items-center justify-center shadow-sm cursor-pointer">✕</button>
+    </div>
+
+    <!-- Drawer Form Body -->
+    <form id="customizer-form" class="flex-1 overflow-y-auto p-6 space-y-5">
+      <!-- 1. Occasion Mode Toggle -->
+      <div>
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-navyScript mb-2">1. Occasion Crest &amp; Theme</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="cursor-pointer">
+            <input type="radio" name="occasion_mode" value="christening" checked class="peer sr-only" />
+            <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-navyScript peer-checked:bg-skyWashLight text-center transition">
+              <div class="text-lg">✝️</div>
+              <div class="text-xs font-bold text-navyScript mt-0.5">Christening / Godparent</div>
+              <div class="text-[10px] text-slate-500">Gold Cross Crest</div>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="occasion_mode" value="birthday" class="peer sr-only" />
+            <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-navyScript peer-checked:bg-skyWashLight text-center transition">
+              <div class="text-lg">👑</div>
+              <div class="text-xs font-bold text-navyScript mt-0.5">1st Birthday &amp; Dedication</div>
+              <div class="text-[10px] text-slate-500">Gold Crown Crest</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. Celebrant Name & Salutation -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">2. Celebrant Name</label>
+          <input type="text" id="cust-name" value="Theo Luca" placeholder="e.g., Theo Luca" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navyScript outline-none text-sm font-bold text-navyScript" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Salutation (Page 2)</label>
+          <input type="text" id="cust-salutation" value="Dear Tito Jason Otero," placeholder="e.g., Dear Ninang," class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navyScript outline-none text-sm font-bold text-navyScript" />
+        </div>
+      </div>
+
+      <!-- 3. Big Question (Page 3) -->
+      <div>
+        <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">3. Big Invitation Question (Page 3)</label>
+        <input type="text" id="cust-question" value="Will You Be My Ninong?" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navyScript outline-none text-sm font-bold text-navyScript" />
+      </div>
+
+      <div class="pt-2 pb-6">
+        <button type="submit" class="w-full py-3 rounded-full bg-navyScript hover:bg-[#1E5887] text-white font-serifCap text-xs font-bold tracking-wider uppercase shadow-lg cursor-pointer transition">
+          Apply Changes to Card
+        </button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- =========================================================
+       JAVASCRIPT: Storybook Navigation and Wax Seal,
+       Customizer & Golden Star/Balloon Celebration
+       ========================================================= -->
+  <script>
+    let currentPage = 1;
+    const totalPages = 3;
+
+    const typingTextCache = new WeakMap();
+
+    function animatePageText(pageNum) {
+      const page = document.getElementById(`page-${pageNum}`);
+      if (!page || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const run = Number(page.dataset.typingRun || 0) + 1;
+      page.dataset.typingRun = run;
+      const sequence = [...page.querySelectorAll('[data-typing]')].map((element) => {
+        // Keep the original copy; the live text nodes may be only partly typed
+        // if the reader leaves this page before the animation finishes.
+        let parts = typingTextCache.get(element);
+        if (!parts || parts.some((part) => !element.contains(part.node))) {
+          parts = [];
+          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            if (walker.currentNode.textContent.trim()) parts.push({ node: walker.currentNode, full: walker.currentNode.textContent });
+          }
+          typingTextCache.set(element, parts);
+        }
+        if (!parts.length) return null;
+        element.setAttribute('aria-label', parts.map((part) => part.full).join('').replace(/\s+/g, ' ').trim());
+        parts.forEach((part) => { part.node.textContent = ''; });
+        return { parts };
+      }).filter(Boolean);
+
+      const typeElement = (elementIndex) => {
+        if (Number(page.dataset.typingRun) !== run) return;
+        const item = sequence[elementIndex];
+        if (!item) return;
+        let partIndex = 0;
+        let charIndex = 0;
+        const typeNext = () => {
+          if (Number(page.dataset.typingRun) !== run) return;
+          const part = item.parts[partIndex];
+          if (!part) {
+            window.setTimeout(() => typeElement(elementIndex + 1), 240);
+            return;
+          }
+          part.node.textContent = part.full.slice(0, ++charIndex);
+          if (charIndex >= part.full.length) { partIndex++; charIndex = 0; }
+          if (partIndex < item.parts.length) window.setTimeout(typeNext, 18);
+          else window.setTimeout(() => typeElement(elementIndex + 1), 240);
+        };
+        typeNext();
+      };
+      typeElement(0);
+    }
+
+    // Navigate to specific page (1 to 5)
+    function goToPage(pageNum) {
+      if (pageNum < 1) pageNum = 1;
+      if (pageNum > totalPages) pageNum = 1;
+      currentPage = pageNum;
+
+      // Update active section
+      document.querySelectorAll('.story-page').forEach((sec, idx) => {
+        if (idx + 1 === currentPage) {
+          sec.classList.add('active');
+        } else {
+          sec.classList.remove('active');
+        }
+      });
+
+      document.getElementById('storybook-content').scrollTop = 0;
+      animatePageText(currentPage);
+    }
+
+    function nextPage() {
+      if (currentPage === 1) {
+        openWaxEnvelope();
+      } else if (currentPage === totalPages) {
+        goToPage(1);
+      } else {
+        goToPage(currentPage + 1);
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 1) {
+        goToPage(currentPage - 1);
+      }
+    }
+
+    // Open the invitation image and continue to Page 2
+    function openWaxEnvelope() {
+      triggerStarBalloonCelebration(32);
+
+      setTimeout(() => {
+        goToPage(2);
+      }, 520);
+    }
+
+    // Keyboard up/down navigation for desktop and accessibility.
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') nextPage();
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') prevPage();
+    });
+
+    // Swipe up/down to turn pages without navigation buttons.
+    let touchStartY = 0;
+    let touchStartedOnControl = false;
+    const cardEl = document.getElementById('storybook-card');
+    cardEl.addEventListener('touchstart', (e) => {
+      touchStartY = e.changedTouches[0].screenY;
+      touchStartedOnControl = Boolean(e.target.closest('input, textarea, select, button:not(#wax-envelope-btn), a, label'));
+    }, { passive: true });
+
+    cardEl.addEventListener('touchend', (e) => {
+      if (touchStartedOnControl || e.target.closest('input, textarea, select, button:not(#wax-envelope-btn), a, label')) return;
+      const diffY = touchStartY - e.changedTouches[0].screenY;
+      if (Math.abs(diffY) > 70) diffY > 0 ? nextPage() : prevPage();
+    }, { passive: true });
+
+    let lastWheelTurn = 0;
+    cardEl.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) < 35 || Date.now() - lastWheelTurn < 650) return;
+      lastWheelTurn = Date.now();
+      e.deltaY > 0 ? nextPage() : prevPage();
+    }, { passive: true });
+
+    animatePageText(1);
+
+    // Customizer Drawer Controls
+    const drawer = document.getElementById('customizer-drawer');
+    const backdrop = document.getElementById('customizer-backdrop');
+
+    function openCustomizer() {
+      backdrop.classList.remove('hidden');
+      drawer.classList.remove('translate-x-full');
+    }
+
+    function closeCustomizer() {
+      drawer.classList.add('translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    document.getElementById('customizer-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // 1. Occasion Mode Crest Toggle (Gold Cross vs Gold Crown)
+      const mode = document.querySelector('input[name="occasion_mode"]:checked').value;
+      const crossEl = document.getElementById('emblem-cross');
+      const crownEl = document.getElementById('emblem-crown');
+      if (mode === 'christening') {
+        crossEl.style.display = 'block';
+        crownEl.style.display = 'none';
+      } else {
+        crossEl.style.display = 'none';
+        crownEl.style.display = 'block';
+      }
+
+      // 2. Celebrant Name & Salutation
+      const nameVal = document.getElementById('cust-name').value.trim() || 'Theo Luca';
+      const salutationVal = document.getElementById('cust-salutation').value.trim() || 'Dear Tito Jason Otero,';
+      document.getElementById('p1-celebrant-name').textContent = nameVal;
+      document.getElementById('p2-celebrant-name').textContent = nameVal.toUpperCase();
+      document.getElementById('p2-salutation').textContent = salutationVal;
+
+      // 3. Big Question
+      document.getElementById('p4-big-question').textContent =
+        document.getElementById('cust-question').value.trim() || 'Will You Be My Ninong?';
+
+      closeCustomizer();
+      triggerStarBalloonCelebration(45);
+    });
+
+    // Gentle Golden Stars & Pastel Blue Balloon Float Celebration
+    const canvas = document.getElementById('celebration-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function triggerStarBalloonCelebration(count = 55) {
+      const colors = ['#D4AF37', '#F3DC86', '#88BBE4', '#B8DDF8', '#FFFFFF'];
+      for (let i = 0; i < count; i++) {
+        const isBalloon = i % 6 === 0;
+        particles.push({
+          x: window.innerWidth * (0.25 + Math.random() * 0.5),
+          y: window.innerHeight * 0.65,
+          vx: (Math.random() - 0.5) * 9,
+          vy: isBalloon ? -(3 + Math.random() * 3.5) : -(5 + Math.random() * 7),
+          size: isBalloon ? 13 : (6 + Math.random() * 5),
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.12,
+          isBalloon,
+          alpha: 1
+        });
+      }
+      if (!animId) renderCelebration();
+    }
+
+    function drawStar(cx, cy, spikes, outerR, innerR, color) {
+      let rot = (Math.PI / 2) * 3;
+      let step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    function renderCelebration() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.isBalloon) {
+          p.vy -= 0.03;
+          p.vx *= 0.99;
+          p.alpha -= 0.007;
+        } else {
+          p.vy += 0.18;
+          p.vx *= 0.985;
+          p.rot += p.vRot;
+          p.alpha -= 0.01;
+        }
+
+        if (p.alpha <= 0 || p.y < -60 || p.y > canvas.height + 60) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+
+        if (p.isBalloon) {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size * 0.75, p.size, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, p.size);
+          ctx.lineTo(0, p.size + 12);
+          ctx.stroke();
+        } else {
+          ctx.rotate(p.rot);
+          drawStar(0, 0, 5, p.size, p.size * 0.45, p.color);
+        }
+        ctx.restore();
+      }
+
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(renderCelebration);
+      } else {
+        animId = null;
+      }
+    }
+  </script>
+  <script>
+    (() => {
+      const loader = document.getElementById('page-loader');
+      if (!loader) return;
+      const waitForImage = (image) => {
+        if (image.complete) return typeof image.decode === 'function' ? image.decode().catch(() => {}) : Promise.resolve();
+        return new Promise((resolve) => {
+          image.addEventListener('load', resolve, { once: true });
+          image.addEventListener('error', resolve, { once: true });
+        });
+      };
+      const imagesReady = Promise.all(Array.from(document.images, waitForImage));
+      const background = new Image();
+      background.src = 'background.png';
+      const allReady = Promise.all([imagesReady, waitForImage(background)]);
+      const failsafe = new Promise((resolve) => window.setTimeout(resolve, 10000));
+      Promise.race([allReady, failsafe]).then(() => {
+        window.setTimeout(() => loader.classList.add('is-hidden'), 180);
+      });
+    })();
+  </script>
+  </body>
+</html>
