@@ -603,8 +603,114 @@
       typeElement(0);
     }
 
+    let speechRequestId = 0;
+    let preferredSpeechVoicePromise;
+    const invitationSpeechChannel = typeof BroadcastChannel === 'function'
+      ? new BroadcastChannel('christening-invitation-speech')
+      : null;
+    if (invitationSpeechChannel) {
+      invitationSpeechChannel.addEventListener('message', (event) => {
+        if (event.data === 'stop' && 'speechSynthesis' in window) {
+          speechRequestId++;
+          window.speechSynthesis.cancel();
+        }
+      });
+    }
+
+    function findPreferredSpeechVoice(voices) {
+      const englishVoices = voices.filter((voice) =>
+        voice.lang.toLowerCase().startsWith('en')
+      );
+      const childVoice = englishVoices.find((voice) => /child|boy|kid/i.test(voice.name));
+      const brightVoice = englishVoices.find((voice) => /zira|aria|jenny|female|girl/i.test(voice.name));
+      const youthfulVoice = englishVoices.find((voice) => /mark|daniel|alex/i.test(voice.name));
+      return childVoice || brightVoice || youthfulVoice || englishVoices[0];
+    }
+
+    function getPreferredSpeechVoice() {
+      if (preferredSpeechVoicePromise) return preferredSpeechVoicePromise;
+
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length) {
+        preferredSpeechVoicePromise = Promise.resolve(findPreferredSpeechVoice(voices));
+        return preferredSpeechVoicePromise;
+      }
+
+      preferredSpeechVoicePromise = new Promise((resolve) => {
+        let timeoutId;
+        const finish = (availableVoices) => {
+          window.speechSynthesis.removeEventListener('voiceschanged', onVoicesChanged);
+          window.clearTimeout(timeoutId);
+          resolve(findPreferredSpeechVoice(availableVoices));
+        };
+        const onVoicesChanged = () => {
+          const availableVoices = window.speechSynthesis.getVoices();
+          if (availableVoices.length) finish(availableVoices);
+        };
+        window.speechSynthesis.addEventListener('voiceschanged', onVoicesChanged);
+        timeoutId = window.setTimeout(
+          () => finish(window.speechSynthesis.getVoices()),
+          1000
+        );
+      });
+      return preferredSpeechVoicePromise;
+    }
+
+    function getFullText(element) {
+      const parts = typingTextCache.get(element);
+      const text = parts && parts.every((part) => element.contains(part.node))
+        ? parts.map((part) => part.full).join('')
+        : element.textContent;
+      return text.replace(/\s+/g, ' ').trim();
+    }
+
+    async function speakBabyVoice(text) {
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+        console.warn('Speech synthesis is unavailable in this browser.');
+        return;
+      }
+
+      const requestId = ++speechRequestId;
+      window.speechSynthesis.cancel();
+      if (invitationSpeechChannel) invitationSpeechChannel.postMessage('stop');
+      const utterance = new SpeechSynthesisUtterance(text.replace(/\s*\/\s*/g, ' or '));
+      utterance.lang = 'en-US';
+      utterance.pitch = 2;
+      utterance.rate = 0.75;
+      utterance.volume = 0.9;
+
+      const preferredVoice = await getPreferredSpeechVoice();
+      if (requestId !== speechRequestId) return;
+      if (preferredVoice) utterance.voice = preferredVoice;
+      utterance.onerror = (event) => {
+        if (event.error === 'interrupted' || event.error === 'canceled') return;
+        console.warn('Invitation narration failed:', event.error);
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCover() {
+      const title = getFullText(document.querySelector('#page-1 > p:first-child'));
+      const instruction = getFullText(document.querySelector('#page-1 > span'));
+      const fromBaby = getFullText(document.querySelector('#page-1 > p:nth-of-type(2)'));
+      const name = getFullText(document.getElementById('p1-celebrant-name'));
+      speakBabyVoice(`${title}. ${instruction}. ${fromBaby} ${name}.`);
+    }
+    function speakPersonalGreeting() {
+      const salutation = getFullText(document.getElementById('p2-salutation'));
+      const greeting = getFullText(document.querySelector('#page-2 > p[data-typing]'));
+      speakBabyVoice(`${salutation} ${greeting}`);
+    }
+
+    function speakInvitationQuestion() {
+      const textElements = document.querySelectorAll('#page-3 > span, #page-3 > p, #page-3 > h2');
+      speakBabyVoice([...textElements].map(getFullText).join(' '));
+    }
+
     // Navigate to specific page (1 to 5)
     function goToPage(pageNum) {
+      speechRequestId++;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       if (pageNum < 1) pageNum = 1;
       if (pageNum > totalPages) pageNum = 1;
       currentPage = pageNum;
@@ -619,6 +725,9 @@
       });
 
       document.getElementById('storybook-content').scrollTop = 0;
+      if (currentPage === 1) speakCover();
+      if (currentPage === 2) speakPersonalGreeting();
+      if (currentPage === 3) speakInvitationQuestion();
       animatePageText(currentPage);
     }
 
@@ -681,6 +790,7 @@
     }, { passive: true });
 
     animatePageText(1);
+    speakCover();
 
     // Customizer Drawer Controls
     const drawer = document.getElementById('customizer-drawer');

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Special Baptism Invitation</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; color: #574b54;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(ellipse at 20% 15%, #fff8f5 0 12%, transparent 36%),
+                  radial-gradient(ellipse at 85% 80%, #e8f3ef 0 10%, transparent 36%),
+                  linear-gradient(135deg, #fbf0ed, #f4f0f8 55%, #f4f7f2);
+    }
+    .card {
+      width: min(100%, 620px); padding: clamp(28px, 7vw, 56px);
+      border: 1px solid #e9deda; border-radius: 26px;
+      background: rgba(255,255,255,.88); box-shadow: 0 18px 60px #65505a1c;
+      text-align: center;
+    }
+    .ornament { color: #b997a1; letter-spacing: .32em; font-size: 15px; }
+    h1 { margin: 14px 0 8px; color: #8d6b78; font-size: clamp(28px, 6vw, 40px); font-weight: 500; }
+    .subtitle { margin: 0 0 28px; color: #9d858d; font-style: italic; }
+    .name-form { display: flex; gap: 8px; margin: 0 auto 28px; max-width: 430px; }
+    input {
+      min-width: 0; flex: 1; padding: 12px 14px; border: 1px solid #e3d5d8;
+      border-radius: 12px; font: 16px inherit; color: inherit; background: #fffdfd;
+    }
+    button {
+      padding: 12px 16px; border: 0; border-radius: 12px; cursor: pointer;
+      color: white; background: #a98290; font: 15px Arial, sans-serif;
+    }
+    button:hover { background: #8f6c79; }
+    .letter { text-align: left; font-size: clamp(17px, 3.5vw, 19px); line-height: 1.8; }
+    .letter p { margin: 0 0 18px; }
+    .letter .salutation { color: #8d6b78; }
+    .listen { margin-top: 10px; }
+    .note { min-height: 1.4em; margin: 12px 0 0; color: #8b777f; font: 13px Arial, sans-serif; }
+    @media (max-width: 430px) { .name-form { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="ornament" aria-hidden="true">✦ &nbsp; ♡ &nbsp; ✦</div>
+    <h1>A Special Invitation</h1>
+    <p class="subtitle">A little message from my heart</p>
+    <form class="name-form" id="nameForm">
+      <input id="nameInput" name="name" aria-label="Godparent's name" placeholder="Enter the godparent's name">
+      <button type="submit">Personalize</button>
+    </form>
+    <article class="letter" id="letter">
+      <p class="salutation" id="salutation">Dear special person,</p>
+      <p>As I begin my journey of faith through the Sacrament of Baptism, Mommy and Daddy would love to have you as one of the special people in my life.</p>
+      <p>We know that being a godparent is more than just a title. It's a promise to guide me, pray for me, teach me about God's love, and be there as I grow.</p>
+    </article>
+    <button class="listen" id="listenButton" type="button">Listen to my invitation</button>
+    <p class="note" id="note" aria-live="polite"></p>
+  </main>
+  <script>
+    const input = document.getElementById('nameInput');
+    const salutation = document.getElementById('salutation');
+    const note = document.getElementById('note');
+    function setName(name) {
+      const clean = (name || '').trim();
+      salutation.textContent = clean ? 'Dear ' + clean + ',' : 'Dear special person,';
+      input.value = clean;
+      document.title = clean ? 'A Special Invitation for ' + clean : 'A Special Baptism Invitation';
+    }
+    const params = new URLSearchParams(location.search);
+    setName(params.get('name') || '');
+    document.getElementById('nameForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = input.value.trim();
+      const url = new URL(location.href);
+      if (name) url.searchParams.set('name', name); else url.searchParams.delete('name');
+      history.replaceState(null, '', url);
+      setName(name);
+    });
+    let speechRequestId = 0;
+    let preferredSpeechVoicePromise;
+    const invitationSpeechChannel = typeof BroadcastChannel === 'function'
+      ? new BroadcastChannel('christening-invitation-speech')
+      : null;
+    if (invitationSpeechChannel) {
+      invitationSpeechChannel.addEventListener('message', (event) => {
+        if (event.data === 'stop' && 'speechSynthesis' in window) {
+          speechRequestId++;
+          window.speechSynthesis.cancel();
+        }
+      });
+    }
+
+    function findPreferredSpeechVoice(voices) {
+      const englishVoices = voices.filter((voice) =>
+        voice.lang.toLowerCase().startsWith('en')
+      );
+      const childVoice = englishVoices.find((voice) => /child|boy|kid/i.test(voice.name));
+      const brightVoice = englishVoices.find((voice) => /zira|aria|jenny|female|girl/i.test(voice.name));
+      const youthfulVoice = englishVoices.find((voice) => /mark|daniel|alex/i.test(voice.name));
+      return childVoice || brightVoice || youthfulVoice || englishVoices[0];
+    }
+
+    function getPreferredSpeechVoice() {
+      if (preferredSpeechVoicePromise) return preferredSpeechVoicePromise;
+
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length) {
+        preferredSpeechVoicePromise = Promise.resolve(findPreferredSpeechVoice(voices));
+        return preferredSpeechVoicePromise;
+      }
+
+      preferredSpeechVoicePromise = new Promise((resolve) => {
+        let timeoutId;
+        const finish = (availableVoices) => {
+          window.speechSynthesis.removeEventListener('voiceschanged', onVoicesChanged);
+          window.clearTimeout(timeoutId);
+          resolve(findPreferredSpeechVoice(availableVoices));
+        };
+        const onVoicesChanged = () => {
+          const availableVoices = window.speechSynthesis.getVoices();
+          if (availableVoices.length) finish(availableVoices);
+        };
+        window.speechSynthesis.addEventListener('voiceschanged', onVoicesChanged);
+        timeoutId = window.setTimeout(
+          () => finish(window.speechSynthesis.getVoices()),
+          1000
+        );
+      });
+      return preferredSpeechVoicePromise;
+    }
+
+    async function speak() {
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+        note.textContent = 'Speech playback is not available in this browser.';
+        return;
+      }
+      const requestId = ++speechRequestId;
+      window.speechSynthesis.cancel();
+      if (invitationSpeechChannel) invitationSpeechChannel.postMessage('stop');
+      const text = document.getElementById('letter').innerText;
+      const utterance = new SpeechSynthesisUtterance(text.replace(/\s*\/\s*/g, ' or '));
+      utterance.lang = 'en-US';
+      utterance.pitch = 2;
+      utterance.rate = 0.75;
+      utterance.volume = 0.9;
+      utterance.onstart = () => { note.textContent = ''; };
+      utterance.onerror = () => { note.textContent = 'Tap “Listen to my invitation” to hear the message.'; };
+      const preferredVoice = await getPreferredSpeechVoice();
+      if (requestId !== speechRequestId) return;
+      if (preferredVoice) utterance.voice = preferredVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+    document.getElementById('listenButton').addEventListener('click', speak);
+    window.addEventListener('load', () => {
+      speak();
+      setTimeout(() => {
+        if (!window.speechSynthesis || !window.speechSynthesis.speaking) {
+          note.textContent = 'If you did not hear the message, tap “Listen to my invitation.”';
+        }
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
