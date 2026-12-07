@@ -685,7 +685,11 @@
     cardEl.addEventListener('touchend', (e) => {
       if (touchStartedOnControl || e.target.closest('input, textarea, select, button:not(#wax-envelope-btn), a, label')) return;
       const diffY = touchStartY - e.changedTouches[0].screenY;
-      if (Math.abs(diffY) > 70) diffY > 0 ? nextPage() : prevPage();
+      if (Math.abs(diffY) > 70) {
+        diffY > 0 ? nextPage() : prevPage();
+      } else if (!e.target.closest('#wax-envelope-btn')) {
+        nextPage();
+      }
     }, { passive: true });
 
     let lastWheelTurn = 0;
