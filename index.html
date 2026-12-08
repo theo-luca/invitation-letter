@@ -605,12 +605,42 @@
 
     let speechRequestId = 0;
     let preferredSpeechVoicePromise;
+    let activeGreetingAudio;
     const invitationSpeechChannel = typeof BroadcastChannel === 'function'
       ? new BroadcastChannel('christening-invitation-speech')
       : null;
+    function stopGreetingAudio() {
+      if (!activeGreetingAudio) return;
+      activeGreetingAudio.pause();
+      activeGreetingAudio.currentTime = 0;
+      activeGreetingAudio = null;
+    }
+
+    function playInvitationAudio(source) {
+      speechRequestId++;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (invitationSpeechChannel) invitationSpeechChannel.postMessage('stop');
+      stopGreetingAudio();
+      const audio = new Audio(source);
+      activeGreetingAudio = audio;
+      audio.addEventListener('ended', () => {
+        if (activeGreetingAudio === audio) activeGreetingAudio = null;
+      }, { once: true });
+      const playback = audio.play();
+      if (playback) {
+        playback.catch((error) => {
+          if (error.name !== 'AbortError') {
+            console.warn('Invitation audio failed:', error);
+          }
+        });
+      }
+    }
+
     if (invitationSpeechChannel) {
       invitationSpeechChannel.addEventListener('message', (event) => {
-        if (event.data === 'stop' && 'speechSynthesis' in window) {
+        if (event.data === 'stop') {
+          stopGreetingAudio();
+          if (!('speechSynthesis' in window)) return;
           speechRequestId++;
           window.speechSynthesis.cancel();
         }
@@ -690,25 +720,19 @@
     }
 
     function speakCover() {
-      const title = getFullText(document.querySelector('#page-1 > p:first-child'));
-      const instruction = getFullText(document.querySelector('#page-1 > span'));
-      const fromBaby = getFullText(document.querySelector('#page-1 > p:nth-of-type(2)'));
-      const name = getFullText(document.getElementById('p1-celebrant-name'));
-      speakBabyVoice(`${title}. ${instruction}. ${fromBaby} ${name}.`);
+      playInvitationAudio('LETTER.mp3');
     }
     function speakPersonalGreeting() {
-      const salutation = getFullText(document.getElementById('p2-salutation'));
-      const greeting = getFullText(document.querySelector('#page-2 > p[data-typing]'));
-      speakBabyVoice(`${salutation} ${greeting}`);
+      playInvitationAudio('dearmessage.mp3');
     }
 
     function speakInvitationQuestion() {
-      const textElements = document.querySelectorAll('#page-3 > span, #page-3 > p, #page-3 > h2');
-      speakBabyVoice([...textElements].map(getFullText).join(' '));
+      playInvitationAudio('individual_invitations/joinmecelebrate.mp3');
     }
 
     // Navigate to specific page (1 to 5)
     function goToPage(pageNum) {
+      stopGreetingAudio();
       speechRequestId++;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       if (pageNum < 1) pageNum = 1;
