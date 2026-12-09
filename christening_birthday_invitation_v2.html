@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -87,6 +87,68 @@
     }
 
     .panel[hidden] { display: none; }
+
+    html.is-loading .page-intro,
+    html.is-loading .invitation,
+    html.is-loading .footer { visibility: hidden; }
+
+    .loading-screen {
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(242, 250, 255, .76), rgba(220, 239, 250, .88)),
+        url("background.png") center / cover;
+      opacity: 1;
+      transition: opacity 400ms ease;
+    }
+
+    .loading-screen.is-hidden { opacity: 0; }
+
+    .loading-teddy {
+      width: clamp(72px, 22vw, 104px);
+      filter: drop-shadow(0 8px 12px rgba(48, 86, 116, .2));
+      animation: teddyRock 4s ease-in-out infinite;
+    }
+
+    .loading-title {
+      margin: 0;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .loading-track {
+      width: 112px;
+      height: 5px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(91, 137, 171, .18);
+    }
+
+    .loading-track::after {
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--blue);
+      content: "";
+      animation: loadingProgress 1.15s ease-in-out infinite;
+    }
+
+    @keyframes loadingProgress {
+      from { transform: translateX(-110%); }
+      to { transform: translateX(280%); }
+    }
 
     .panel.is-entering {
       animation: pageReveal 620ms cubic-bezier(.2, .75, .25, 1) both;
@@ -703,6 +765,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&family=Nunito:wght@600;700;800;900;1000&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+    <img class="loading-teddy" src="teddy.png" alt="" />
+    <p class="loading-title">Loading Theo Luca's invitation</p>
+    <div class="loading-track" aria-hidden="true"></div>
+  </div>
   <header class="page-intro">
     <p>A little invitation, a big celebration</p>
   </header>
@@ -814,11 +881,14 @@
   <footer class="footer">With love, Theo Luca &amp; family</footer>
   <script>
     const invitation = document.querySelector('.invitation');
+    const loadingScreen = document.getElementById('loading-screen');
     const celebrationAudio = document.getElementById('celebration-audio');
     const audioFallback = document.getElementById('audio-fallback');
     const eventAudio = document.getElementById('event-audio');
     const eventAudioFallback = document.getElementById('event-audio-fallback');
+    const loadingStartedAt = performance.now();
     let typingRun = 0;
+    let invitationStarted = false;
 
     function playAudio(audio, fallback, filename) {
       fallback.hidden = true;
@@ -907,8 +977,26 @@
       if (nextPage.id === 'event-guide') playAudio(eventAudio, eventAudioFallback, 'event.mp3');
     });
 
-    animatePageText(document.getElementById('cover-page'));
-    playAudio(celebrationAudio, audioFallback, 'celebrate.mp3');
+    function startInvitation() {
+      if (invitationStarted) return;
+      invitationStarted = true;
+
+      const minimumLoadingTime = 800;
+      const remainingLoadingTime = Math.max(0, minimumLoadingTime - (performance.now() - loadingStartedAt));
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('is-loading');
+        loadingScreen.classList.add('is-hidden');
+
+        window.setTimeout(() => {
+          loadingScreen.remove();
+          animatePageText(document.getElementById('cover-page'));
+          playAudio(celebrationAudio, audioFallback, 'celebrate.mp3');
+        }, 400);
+      }, remainingLoadingTime);
+    }
+
+    if (document.readyState === 'complete') startInvitation();
+    else window.addEventListener('load', startInvitation, { once: true });
   </script>
 </body>
 </html>
