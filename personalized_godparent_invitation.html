@@ -99,7 +99,7 @@
     async function speak() {
       stopInvitationAudio();
       if (invitationSpeechChannel) invitationSpeechChannel.postMessage('stop');
-      const audio = new Audio('individual_invitations/journey.mp3');
+      const audio = new Audio('individual_invitations/baptism.mp3');
       activeInvitationAudio = audio;
       audio.addEventListener('ended', () => {
         if (activeInvitationAudio === audio) activeInvitationAudio = null;
@@ -123,5 +123,6 @@
       speak();
     });
   </script>
+<script src="soundtrack.js"></script>
 </body>
 </html>

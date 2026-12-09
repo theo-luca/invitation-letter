@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="is-loading">
+<html lang="en" class="is-loading is-letter-opening">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -88,9 +88,211 @@
 
     .panel[hidden] { display: none; }
 
+    html.is-loading,
+    html.is-letter-opening { overflow: hidden; }
+
     html.is-loading .page-intro,
     html.is-loading .invitation,
-    html.is-loading .footer { visibility: hidden; }
+    html.is-loading .footer,
+    html.is-loading .letter-opening,
+    html.is-letter-opening .page-intro,
+    html.is-letter-opening .invitation,
+    html.is-letter-opening .footer { visibility: hidden; }
+
+    .letter-opening {
+      position: fixed;
+      z-index: 9998;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, .92), transparent 34rem),
+        linear-gradient(180deg, #d8eefd, #c6e5fb 48%, #b7ddf9);
+      touch-action: pan-x;
+    }
+
+    .opening-card {
+      position: relative;
+      isolation: isolate;
+      width: min(540px, 100%);
+      height: min(780px, calc(100svh - 32px));
+      min-height: min(740px, calc(100svh - 32px));
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, .9);
+      border-radius: 28px;
+      background-color: #d5ecfc;
+      background-image:
+        linear-gradient(rgba(228, 243, 254, .22), rgba(204, 231, 251, .22)),
+        url("individual_invitations/background.png");
+      background-position: center;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      box-shadow:
+        0 24px 60px -12px rgba(27, 73, 101, .22),
+        0 8px 24px -6px rgba(90, 148, 200, .18),
+        inset 0 0 40px rgba(255, 255, 255, .8);
+    }
+
+    .opening-frame {
+      position: absolute;
+      z-index: 10;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .opening-frame svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .opening-decoration {
+      position: absolute;
+      z-index: 1;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .opening-decoration img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .opening-cloud-left { top: -24px; left: -28px; width: 132px; opacity: .7; }
+    .opening-cloud-top { top: -34px; left: 32%; width: 136px; opacity: .56; }
+    .opening-cloud-right { top: 42%; right: -42px; width: 138px; opacity: .58; }
+    .opening-hot-air { top: -18px; left: -48px; width: 186px; }
+    .opening-balloon { top: 8px; right: -18px; width: 118px; }
+    .opening-teddy { bottom: 4px; left: 8px; z-index: 2; width: 76px; }
+
+    .letter-opening-content {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: clamp(132px, 18vh, 172px) 32px 48px;
+      text-align: center;
+    }
+
+    .opening-title {
+      margin: 0 0 20px;
+      color: #243b4e;
+      font: 600 clamp(.85rem, 4vw, 1.1rem) Cinzel, Georgia, "Times New Roman", serif;
+      letter-spacing: .14em;
+    }
+
+    .opening-envelope {
+      width: 16rem;
+      height: 10rem;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
+      box-shadow: 0 16px 36px rgba(27, 73, 101, .26);
+      cursor: pointer;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .opening-envelope:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 20px 42px rgba(27, 73, 101, .32);
+    }
+
+    .opening-envelope:focus-visible {
+      outline: 4px solid rgba(21, 70, 110, .42);
+      outline-offset: 5px;
+    }
+
+    .opening-envelope img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .opening-hint {
+      margin: 12px 0 0;
+      color: #588ec0;
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      animation: openingHint 1.4s ease-in-out infinite;
+    }
+
+    .opening-from {
+      margin: 20px 0 0;
+      color: #243b4e;
+      font: 600 .8rem Cinzel, Georgia, "Times New Roman", serif;
+      letter-spacing: .14em;
+    }
+
+    .opening-name {
+      margin: 4px 0 0;
+      color: #15466e;
+      font: 400 clamp(3rem, 12vw, 4.2rem) "Great Vibes", cursive;
+      line-height: 1;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, .7);
+    }
+
+    .opening-audio-fallback {
+      margin: 12px 0 0;
+      padding: 8px 14px;
+      border: 1px solid rgba(21, 70, 110, .25);
+      border-radius: 999px;
+      color: #15466e;
+      background: rgba(255, 255, 255, .88);
+      font: 800 .68rem "Nunito", sans-serif;
+      letter-spacing: .04em;
+      cursor: pointer;
+    }
+
+    .letter-opening.is-opening {
+      animation: letterOpeningSwipe 480ms cubic-bezier(.65, 0, .35, 1) both;
+    }
+
+    @keyframes openingHint {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    @keyframes letterOpeningSwipe {
+      to { opacity: 0; transform: translateY(-100%); }
+    }
+
+    @media (max-width: 639px) {
+      .letter-opening { padding: 0; }
+
+      .opening-card {
+        width: 100vw;
+        height: 100svh;
+        min-height: 100svh;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .letter-opening-content {
+        padding:
+          calc(132px + env(safe-area-inset-top))
+          24px
+          calc(32px + env(safe-area-inset-bottom));
+      }
+
+      .opening-title { margin-bottom: 16px; font-size: clamp(.8rem, 4vw, 1rem); }
+      .opening-envelope { width: min(46vw, 10rem); height: min(35vw, 7.5rem); }
+      .opening-hint { margin-top: 8px; font-size: 9px; }
+      .opening-from { margin-top: 16px; font-size: .75rem; }
+      .opening-name { font-size: clamp(2.5rem, 13vw, 3.75rem); }
+      .opening-teddy { width: 64px; }
+    }
 
     .loading-screen {
       position: fixed;
@@ -762,7 +964,7 @@
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&family=Nunito:wght@600;700;800;900;1000&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Fredoka:wght@400;500;600;700&family=Great+Vibes&family=Lilita+One&family=Nunito:wght@600;700;800;900;1000&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
@@ -770,6 +972,84 @@
     <p class="loading-title">Loading Theo Luca's invitation</p>
     <div class="loading-track" aria-hidden="true"></div>
   </div>
+  <section class="letter-opening" id="letter-opening" aria-labelledby="opening-title">
+    <div class="opening-card">
+      <div class="opening-decoration opening-cloud-left" aria-hidden="true">
+        <img src="individual_invitations/cloud.png" alt="" />
+      </div>
+      <div class="opening-decoration opening-cloud-top" aria-hidden="true">
+        <img src="individual_invitations/cloud.png" alt="" />
+      </div>
+      <div class="opening-decoration opening-cloud-right" aria-hidden="true">
+        <img src="individual_invitations/cloud.png" alt="" />
+      </div>
+      <div class="opening-decoration opening-hot-air" aria-hidden="true">
+        <img src="individual_invitations/hotair.png" alt="" />
+      </div>
+      <div class="opening-decoration opening-balloon" aria-hidden="true">
+        <img src="individual_invitations/balloon.png" alt="" />
+      </div>
+      <div class="opening-decoration opening-teddy" aria-hidden="true">
+        <img src="individual_invitations/teddy.png" alt="" />
+      </div>
+      <div class="opening-frame" aria-hidden="true">
+        <svg viewBox="0 0 540 780" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="opening-metallic-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F7E396" />
+              <stop offset="45%" stop-color="#D4AF37" />
+              <stop offset="75%" stop-color="#AA8219" />
+              <stop offset="100%" stop-color="#EAD078" />
+            </linearGradient>
+            <linearGradient id="opening-satin-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#B9DDFB" />
+              <stop offset="50%" stop-color="#7BB3E2" />
+              <stop offset="100%" stop-color="#5893C7" />
+            </linearGradient>
+            <filter id="opening-soft-drop" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#275B87" flood-opacity=".16" />
+            </filter>
+          </defs>
+          <g transform="translate(270 0) scale(1.25 1) translate(-270 0)">
+            <path d="M270 72C305 72 332 90 344 114c30 0 52 20 58 44 30 4 52 26 52 56v412c0 30-22 52-52 56-6 22-28 38-58 38-20 16-46 26-74 26s-54-10-74-26c-30 0-52-16-58-38-30-4-52-26-52-56V214c0-30 22-52 52-56 6-24 28-44 58-44 12-24 39-42 74-42Z" fill="#F5FAFF" fill-opacity=".58" stroke="#7FB5E2" stroke-width="2.5" filter="url(#opening-soft-drop)" />
+            <path d="M270 84c30 0 54 16 66 39 27 0 47 18 53 41 27 4 49 24 49 52v408c0 28-22 48-49 52-6 20-26 34-53 34-18 14-41 23-66 23s-48-9-66-23c-27 0-47-14-53-34-27-4-49-24-49-52V216c0-28 22-48 49-52 6-23 26-41 53-41 12-23 36-39 66-39Z" stroke="#88BBE4" stroke-width="1.4" stroke-dasharray="5 4" />
+          </g>
+          <g transform="translate(270 74)" filter="url(#opening-soft-drop)">
+            <path d="m-4 4-22 20 9 2 3 7L0 10Z" fill="url(#opening-satin-blue)" stroke="#558EC2" />
+            <path d="m4 4 22 20-9 2-3 7L0 10Z" fill="url(#opening-satin-blue)" stroke="#558EC2" />
+            <path d="M-3 2C-18-14-34-8-28 6c5 10 20 4 25-1Z" fill="url(#opening-satin-blue)" stroke="#558EC2" stroke-width="1.2" />
+            <path d="M3 2C18-14 34-8 28 6c-5 10-20 4-25-1Z" fill="url(#opening-satin-blue)" stroke="#558EC2" stroke-width="1.2" />
+            <rect x="-6" y="-4" width="12" height="12" rx="4" fill="#9BCBF2" stroke="#558EC2" stroke-width="1.2" />
+          </g>
+          <g transform="translate(270 145)" filter="url(#opening-soft-drop)">
+            <path d="M-4-24h8v16h14v8H4v30h-8V0h-14v-8h14Z" fill="url(#opening-metallic-gold)" stroke="#9A7616" stroke-width=".9" />
+            <line x1="0" y1="-21" x2="0" y2="27" stroke="#FFF6CC" stroke-opacity=".7" />
+          </g>
+          <g fill="#FDE68A" stroke="#FCD34D" stroke-width=".6">
+            <path d="m195 42 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8Z" />
+            <path d="m235 24 1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6Z" />
+            <path d="m35 235 3 6 6.6 1-4.8 4.6 1.1 6.6-5.9-3.1-5.9 3.1 1.1-6.6-4.8-4.6 6.6-1Z" />
+            <path d="m510 155 2.8 5.6 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2-4.5-4.4 6.2-.9Z" />
+            <path d="m425 655 3 6 6.6 1-4.8 4.6 1.1 6.6-5.9-3.1-5.9 3.1 1.1-6.6-4.8-4.6 6.6-1Z" />
+            <path d="m335 730 2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8Z" />
+          </g>
+        </svg>
+      </div>
+      <div class="letter-opening-content">
+        <p class="opening-title" id="opening-title" data-typing>YOU HAVE A LETTER</p>
+        <button class="opening-envelope" id="opening-envelope" type="button" aria-label="Open the sealed letter">
+          <img src="individual_invitations/envelope-letter.png" alt="Navy blue envelope sealed with a gold wax seal" />
+        </button>
+        <p class="opening-hint" data-typing>Swipe Up to Open Your Letter</p>
+        <p class="opening-from" data-typing>FROM BABY</p>
+        <h1 class="opening-name" data-typing>Theo Luca</h1>
+        <button class="opening-audio-fallback" id="opening-audio-fallback" type="button" aria-controls="opening-audio" hidden>
+          Tap to play letter sound
+        </button>
+      </div>
+      <audio id="opening-audio" preload="auto" src="individual_invitations/invitation.mp3"></audio>
+    </div>
+  </section>
   <header class="page-intro">
     <p>A little invitation, a big celebration</p>
   </header>
@@ -882,6 +1162,10 @@
   <script>
     const invitation = document.querySelector('.invitation');
     const loadingScreen = document.getElementById('loading-screen');
+    const letterOpening = document.getElementById('letter-opening');
+    const envelopeButton = document.getElementById('opening-envelope');
+    const openingAudio = document.getElementById('opening-audio');
+    const openingAudioFallback = document.getElementById('opening-audio-fallback');
     const celebrationAudio = document.getElementById('celebration-audio');
     const audioFallback = document.getElementById('audio-fallback');
     const eventAudio = document.getElementById('event-audio');
@@ -889,6 +1173,8 @@
     const loadingStartedAt = performance.now();
     let typingRun = 0;
     let invitationStarted = false;
+    let openingStarted = false;
+    let openingTouchStartY = null;
 
     function playAudio(audio, fallback, filename) {
       fallback.hidden = true;
@@ -913,6 +1199,7 @@
 
     audioFallback.addEventListener('click', () => playAudio(celebrationAudio, audioFallback, 'celebrate.mp3'));
     eventAudioFallback.addEventListener('click', () => playAudio(eventAudio, eventAudioFallback, 'event.mp3'));
+    openingAudioFallback.addEventListener('click', () => playAudio(openingAudio, openingAudioFallback, 'invitation.mp3'));
 
     function animatePageText(page) {
       const run = ++typingRun;
@@ -977,6 +1264,39 @@
       if (nextPage.id === 'event-guide') playAudio(eventAudio, eventAudioFallback, 'event.mp3');
     });
 
+    function openLetter() {
+      if (openingStarted) return;
+      openingStarted = true;
+      openingAudio.pause();
+      openingAudio.currentTime = 0;
+      openingAudioFallback.hidden = true;
+      letterOpening.classList.add('is-opening');
+      document.documentElement.classList.remove('is-letter-opening');
+
+      window.setTimeout(() => {
+        letterOpening.remove();
+        animatePageText(document.getElementById('cover-page'));
+        document.querySelector('.page-button').focus({ preventScroll: true });
+        playAudio(celebrationAudio, audioFallback, 'celebrate.mp3');
+      }, 480);
+    }
+
+    envelopeButton.addEventListener('click', openLetter);
+    letterOpening.addEventListener('touchstart', (event) => {
+      openingTouchStartY = event.changedTouches.length === 1
+        ? event.changedTouches[0].clientY
+        : null;
+    }, { passive: true });
+    letterOpening.addEventListener('touchend', (event) => {
+      if (openingTouchStartY === null) return;
+      const swipeDistance = openingTouchStartY - event.changedTouches[0].clientY;
+      openingTouchStartY = null;
+      if (swipeDistance > 60) openLetter();
+    }, { passive: true });
+    letterOpening.addEventListener('touchcancel', () => {
+      openingTouchStartY = null;
+    }, { passive: true });
+
     function startInvitation() {
       if (invitationStarted) return;
       invitationStarted = true;
@@ -989,8 +1309,8 @@
 
         window.setTimeout(() => {
           loadingScreen.remove();
-          animatePageText(document.getElementById('cover-page'));
-          playAudio(celebrationAudio, audioFallback, 'celebrate.mp3');
+          animatePageText(letterOpening);
+          playAudio(openingAudio, openingAudioFallback, 'invitation.mp3');
         }, 400);
       }, remainingLoadingTime);
     }
@@ -998,5 +1318,6 @@
     if (document.readyState === 'complete') startInvitation();
     else window.addEventListener('load', startInvitation, { once: true });
   </script>
+  <script src="soundtrack.js"></script>
 </body>
 </html>
