@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#dceefa" />
+  <title>Theo Luca's Christening &amp; Birthday — Version 2</title>
+  <meta name="description" content="Celebrate Theo Luca's Christening and first birthday." />
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #315b7c;
+      --ink-deep: #264d6d;
+      --blue: #6d98bb;
+      --blue-light: #dceefa;
+      --paper: #f7fbfd;
+      --line: rgba(91, 137, 171, 0.28);
+      --shadow: 0 24px 70px rgba(48, 86, 116, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 18% 8%, rgba(255,255,255,.92), transparent 34rem),
+        linear-gradient(160deg, #eaf6fc, #d7ecf8 55%, #c5e1f1);
+      font-family: "Nunito", "Trebuchet MS", sans-serif;
+    }
+
+    .page-intro {
+      padding: 28px 16px 18px;
+      text-align: center;
+    }
+
+    .page-intro p {
+      margin: 0;
+      color: #6386a2;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .invitation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      width: min(480px, calc(100% - 32px));
+      margin: 0 auto 56px;
+      align-items: start;
+    }
+
+    .panel {
+      position: relative;
+      isolation: isolate;
+      min-height: min(760px, 82vh);
+      overflow: hidden;
+      border: 8px solid rgba(255, 255, 255, .9);
+      border-radius: 30px;
+      background-color: #e4f1f8;
+      background-image:
+        linear-gradient(rgba(239, 248, 253, .31), rgba(226, 241, 250, .4)),
+        url("background.png");
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+    }
+
+    .panel[hidden] { display: none; }
+
+    .panel.is-entering {
+      animation: pageReveal 620ms cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(20px) scale(.985); filter: blur(2px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    @keyframes itemReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .guide.is-entering .guide-title,
+    .guide.is-entering .guide-intro,
+    .guide.is-entering .schedule,
+    .guide.is-entering .date-block,
+    .guide.is-entering .note {
+      animation: itemReveal 540ms cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    .guide.is-entering .guide-intro { animation-delay: 80ms; }
+    .guide.is-entering .schedule { animation-delay: 150ms; }
+    .guide.is-entering .date-block { animation-delay: 240ms; }
+    .guide.is-entering .note { animation-delay: 320ms; }
+
+    .panel::before {
+      position: absolute;
+      z-index: -1;
+      inset: 3%;
+      border: 1px solid rgba(101, 146, 178, .38);
+      border-radius: 24px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .cloud {
+      position: absolute;
+      z-index: -1;
+      width: clamp(105px, 15vw, 170px);
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    .cloud-top { top: 3%; left: 50%; transform: translateX(-50%); }
+    .cloud-left { top: 35%; left: -38px; width: 130px; opacity: .45; }
+    .cloud-right { right: -42px; bottom: 17%; width: 145px; opacity: .5; }
+
+    .balloon {
+      position: absolute;
+      z-index: 0;
+      width: 78px;
+      opacity: .82;
+      pointer-events: none;
+      animation: balloonFloat 6s ease-in-out infinite;
+    }
+
+    .balloon-one {
+      top: 48%;
+      right: -84px;
+      width: clamp(148px, 46vw, 184px);
+      opacity: .8;
+      animation-name: balloonEdgeFloat;
+    }
+
+    .balloon-two {
+      top: 48%;
+      left: -80px;
+      width: clamp(136px, 40vw, 164px);
+      opacity: .65;
+      animation-delay: -2.5s;
+      animation-name: balloonEdgeFloat;
+    }
+
+    .cover .balloon { z-index: 2; }
+
+    .cover .balloon-extra-hotair {
+      top: -4px;
+      left: -24px;
+      z-index: 0;
+      width: clamp(96px, 28vw, 118px);
+      opacity: .58;
+      animation-delay: -1.8s;
+    }
+
+    .cover .balloon-extra-cluster {
+      top: 1%;
+      right: -26px;
+      z-index: 0;
+      width: clamp(68px, 21vw, 84px);
+      opacity: .68;
+      animation-delay: -3.4s;
+    }
+
+    @keyframes balloonEdgeFloat {
+      0%, 100% { transform: translateY(-50%) rotate(-1deg); }
+      50% { transform: translateY(calc(-50% - 12px)) rotate(2deg); }
+    }
+
+    @keyframes balloonFloat {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    @keyframes teddyFloat {
+      0%, 100% { transform: translateY(0) rotate(7deg); }
+      50% { transform: translateY(-9px) rotate(11deg); }
+    }
+
+    @keyframes teddyRock {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-8px) rotate(-1deg); }
+    }
+
+    .cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: inherit;
+      padding: clamp(44px, 7vh, 68px) 28px 24px;
+      text-align: center;
+    }
+
+    .cover-copy {
+      position: absolute;
+      top: calc((48% + clamp(44px, 7vh, 68px)) / 2);
+      right: 28px;
+      left: 28px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: auto;
+      transform: translateY(-50%);
+    }
+
+    .eyebrow-arc {
+      display: block;
+      flex: none;
+      width: min(100%, 340px);
+      height: auto;
+      overflow: visible;
+    }
+
+    .eyebrow {
+      margin: 12px 0 10px;
+      color: #6489a8;
+      font-size: clamp(.72rem, 1.3vw, .9rem);
+      font-weight: 900;
+      letter-spacing: .17em;
+      line-height: 1.45;
+      text-transform: uppercase;
+    }
+
+    .title {
+      width: 100%;
+      max-width: none;
+      margin: 4px auto 0;
+      color: #5f8db4;
+      font-family: "Lilita One", "Fredoka", "Nunito", sans-serif;
+      font-size: clamp(2.1rem, 11.5vw, 2.8rem);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: .88;
+      text-align: center;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, .9);
+      paint-order: stroke fill;
+      text-shadow: 0 2px 0 #fff, 0 5px 0 rgba(101, 145, 177, .13);
+      text-transform: uppercase;
+    }
+
+    .title span { display: block; white-space: nowrap; }
+
+    .subtitle {
+      margin: 14px 0 2px;
+      color: #6d8fac;
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    .name {
+      margin: 3px 0 0;
+      color: #fff;
+      font-size: clamp(2rem, 4.5vw, 3.35rem);
+      font-weight: 1000;
+      letter-spacing: -.04em;
+      line-height: 1.08;
+      -webkit-text-stroke: 1.4px #6c94b4;
+      paint-order: stroke fill;
+      text-shadow: 0 2px 0 #6c94b4, 0 5px 12px rgba(48, 82, 107, .16);
+      text-transform: uppercase;
+    }
+
+    .portrait-wrap {
+      position: absolute;
+      z-index: 1;
+      inset: auto 0 0;
+      width: 100%;
+      height: 52%;
+      overflow: hidden;
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: drop-shadow(0 12px 18px rgba(34, 69, 92, .32));
+    }
+
+    .cover-teddy {
+      position: absolute;
+      z-index: 2;
+      right: 6%;
+      bottom: calc(70px + env(safe-area-inset-bottom));
+      width: clamp(88px, 13vw, 130px);
+      animation: teddyFloat 4.6s ease-in-out infinite;
+    }
+
+    .blue-teddy-cover {
+      position: absolute;
+      z-index: 2;
+      left: 4%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      width: clamp(80px, 20vw, 104px);
+      animation: teddyRock 5.2s ease-in-out infinite;
+    }
+
+    .page-button,
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid rgba(89, 133, 166, .4);
+      border-radius: 999px;
+      color: #fff;
+      background: #6d98bb;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .page-button {
+      position: absolute;
+      z-index: 3;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      left: 50%;
+      background: rgba(109, 152, 187, .78);
+      width: max-content;
+      max-width: calc(100% - 24px);
+      margin-top: 16px;
+      padding: 13px 20px;
+      box-shadow: 0 7px 16px rgba(67, 109, 141, .2);
+      font-size: .72rem;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+
+    .page-button:hover,
+    .back-button:hover {
+      background: #527fa4;
+      transform: translate(-50%, -2px);
+    }
+
+    .page-button:hover { background: rgba(82, 127, 164, .92); }
+    .back-button:hover { background: rgba(82, 127, 164, .92); }
+
+    .page-button:focus-visible,
+    .back-button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .back-button {
+      align-self: flex-start;
+      margin: -20px 0 20px;
+      padding: 9px 14px;
+      background: rgba(109, 152, 187, .78);
+      font-size: .64rem;
+    }
+
+    .audio-fallback {
+      position: absolute;
+      z-index: 4;
+      top: calc(12px + env(safe-area-inset-top));
+      left: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      max-width: calc(100% - 24px);
+      padding: 8px 13px;
+      border: 1px solid rgba(89, 133, 166, .4);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(109, 152, 187, .86);
+      box-shadow: 0 5px 13px rgba(67, 109, 141, .16);
+      font: 900 .64rem "Nunito", sans-serif;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transform: translateX(-50%);
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .audio-fallback:hover { background: rgba(82, 127, 164, .94); transform: translate(-50%, -2px); }
+    .audio-fallback:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .audio-fallback[hidden] { display: none; }
+    .guide-audio-fallback { right: 12px; left: auto; transform: none; }
+    .guide-audio-fallback:hover { transform: translateY(-2px); }
+
+    .guide {
+      display: flex;
+      flex-direction: column;
+      min-height: inherit;
+      padding: clamp(54px, 8vh, 78px) clamp(26px, 4vw, 48px) 34px;
+      text-align: center;
+    }
+
+    .guide-title {
+      margin: 0;
+      color: #5f8db4;
+      font-family: "Lilita One", "Fredoka", "Nunito", sans-serif;
+      font-size: clamp(2.4rem, 4.2vw, 3.4rem);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: .95;
+      text-shadow: 0 2px 0 #fff;
+      text-transform: uppercase;
+    }
+
+    .guide-title:focus { outline: none; }
+
+    .guide-intro {
+      margin: 12px 0 22px;
+      color: #6989a3;
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .schedule {
+      display: grid;
+      gap: 14px;
+      margin: auto 0;
+      text-align: left;
+    }
+
+    .road-connector {
+      position: relative;
+      z-index: 0;
+      height: 58px;
+      margin-block: -8px;
+      pointer-events: none;
+    }
+
+    .road-connector svg {
+      position: absolute;
+      top: -19px;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: 96px;
+      overflow: visible;
+    }
+
+    .road-teddy {
+      position: absolute;
+      z-index: 2;
+      bottom: 14px;
+      left: 52%;
+      width: 34px;
+      animation: teddyRock 5.2s ease-in-out infinite;
+    }
+
+    .event {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      align-items: center;
+      gap: 13px;
+      padding: 16px 15px;
+      border: 1px solid rgba(111, 153, 183, .28);
+      border-radius: 19px;
+      background: #FAFDFF;
+      box-shadow: 0 8px 18px rgba(70, 111, 141, .08);
+    }
+
+    .event:last-child {
+      grid-template-columns: minmax(0, 1fr) 76px;
+    }
+
+    .event:last-child .event-icon {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .event:last-child .event-content {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .event-icon {
+      display: grid;
+      width: 70px;
+      height: 70px;
+      place-items: center;
+      border-radius: 17px;
+      background: #E6F2F9;
+      color: #6a90ad;
+    }
+
+    .event-icon svg { width: 50px; height: 50px; }
+
+    .event-label {
+      margin: 0 0 3px;
+      color: #7894aa;
+      font-size: .65rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .event-name {
+      margin: 0;
+      color: var(--ink-deep);
+      font-size: clamp(1.02rem, 1.7vw, 1.3rem);
+      font-weight: 1000;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .event-detail {
+      margin: 6px 0 0;
+      color: #6989a3;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .date-block {
+      display: grid;
+      justify-items: center;
+      margin: 23px auto 16px;
+      color: #6086a6;
+      text-transform: uppercase;
+    }
+
+    .date-month {
+      font-size: .82rem;
+      font-weight: 1000;
+      letter-spacing: .22em;
+    }
+
+    .date-day {
+      margin: -4px 0;
+      color: #fff;
+      font-size: 4.2rem;
+      font-weight: 1000;
+      line-height: 1.05;
+      -webkit-text-stroke: 1.5px #6a93b3;
+      paint-order: stroke fill;
+      text-shadow: 0 3px 0 #6a93b3;
+    }
+
+    .date-year {
+      color: #7291a9;
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+    }
+
+    .note {
+      max-width: 260px;
+      margin: 0 auto;
+      padding: 10px 74px 10px 14px;
+      border: 1px dashed #91aec4;
+      border-radius: 12px;
+      color: #68859b;
+      background: rgba(250, 253, 255, .64);
+      font-family: Georgia, serif;
+      font-size: .77rem;
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    .guide-teddy {
+      position: absolute;
+      right: 8%;
+      bottom: 3%;
+      width: clamp(75px, 10vw, 108px);
+      opacity: .94;
+      animation: teddyRock 5.2s ease-in-out infinite;
+    }
+
+    .footer {
+      padding: 0 16px 28px;
+      color: #6e8ca4;
+      font-size: .72rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: .08em;
+    }
+
+    @media (max-width: 700px) {
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body { height: 100vh; height: 100svh; }
+      .page-intro,
+      .footer { display: none; }
+
+      .invitation {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      .panel {
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        min-height: 0;
+        border-width: 0;
+        border-radius: 0;
+      }
+
+      .cover {
+        min-height: 100%;
+        padding: calc(42px + env(safe-area-inset-top)) 25px calc(18px + env(safe-area-inset-bottom));
+      }
+      .cover-copy {
+        top: calc((48% + 42px + env(safe-area-inset-top)) / 2);
+        right: 25px;
+        left: 25px;
+      }
+
+      .title { font-size: clamp(1.9rem, 11.5vw, 2.65rem); }
+      .name { font-size: clamp(2.2rem, 10vw, 3.4rem); }
+      .guide {
+        min-height: 100%;
+        padding: calc(46px + env(safe-area-inset-top)) 27px calc(24px + env(safe-area-inset-bottom));
+      }
+
+      .back-button { margin-bottom: 14px; }
+      .guide-intro { margin: 8px 0 16px; }
+      .schedule { gap: 10px; }
+      .event { padding: 12px; }
+      .date-block { margin: 15px auto 10px; }
+      .date-day { font-size: 3.7rem; }
+      .guide-title { font-size: clamp(2.35rem, 11vw, 3rem); }
+      .guide-teddy { width: 82px; }
+    }
+
+    @media (max-width: 380px) {
+      .cover { padding-inline: 12px; }
+      .cover-copy { right: 12px; left: 12px; }
+      .title { font-size: clamp(1.9rem, 11.5vw, 2.55rem); }
+      .event { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; padding: 12px; }
+      .event:last-child { grid-template-columns: minmax(0, 1fr) 58px; }
+      .event-icon { width: 58px; height: 58px; }
+      .event-icon svg { width: 42px; height: 42px; }
+      .guide { padding-inline: 20px; }
+      .road-connector svg { top: -24px; height: 106px; }
+    }
+
+    @media (max-width: 700px) and (max-height: 700px) {
+      .cover { padding-top: calc(32px + env(safe-area-inset-top)); }
+      .cover-copy { top: calc((48% + 32px + env(safe-area-inset-top)) / 2); }
+      .eyebrow { margin-top: 4px; margin-bottom: 6px; }
+      .title { font-size: clamp(1.9rem, 11.5vw, 2.55rem); }
+      .subtitle { margin-top: 8px; }
+      .page-button { margin-top: 10px; padding: 10px 18px; }
+      .guide { padding-top: calc(32px + env(safe-area-inset-top)); }
+      .back-button { margin-top: -12px; margin-bottom: 10px; }
+      .guide-title { font-size: clamp(2.2rem, 10vw, 2.7rem); }
+      .guide-intro { margin: 6px 0 12px; }
+      .event { grid-template-columns: 54px minmax(0, 1fr); padding: 9px; }
+      .event:last-child { grid-template-columns: minmax(0, 1fr) 52px; }
+      .event-icon { width: 52px; height: 52px; }
+      .event-icon svg { width: 40px; height: 40px; }
+      .date-block { margin: 10px auto 8px; }
+      .date-day { font-size: 3rem; }
+      .note { padding-top: 8px; padding-bottom: 8px; }
+      .guide-teddy { right: 6%; bottom: 1%; width: 64px; }
+      .road-connector svg { top: -24px; height: 107px; }
+    }
+
+    @media (max-width: 380px) and (max-height: 700px) {
+      .road-connector svg { top: -24px; height: 106px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&family=Nunito:wght@600;700;800;900;1000&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="page-intro">
+    <p>A little invitation, a big celebration</p>
+  </header>
+
+  <main class="invitation" aria-label="Theo Luca's Christening and Birthday invitation">
+    <section class="panel cover" id="cover-page" aria-labelledby="invitation-title">
+      <img class="cloud cloud-top" src="cloud.png" alt="" />
+      <img class="cloud cloud-left" src="cloud.png" alt="" />
+      <img class="cloud cloud-right" src="cloud.png" alt="" />
+      <img class="balloon balloon-one" src="hotair.png" alt="" />
+      <img class="balloon balloon-two" src="balloon.png" alt="" />
+      <img class="balloon balloon-extra-hotair" src="hotair.png" alt="" />
+      <img class="balloon balloon-extra-cluster" src="balloon.png" alt="" />
+      <div class="cover-copy">
+        <svg class="eyebrow-arc" viewBox="0 0 360 44" role="img" aria-label="Join us as we celebrate the">
+          <path id="eyebrow-curve" d="M 24 40 Q 180 0 336 40" fill="none" />
+          <text fill="#6489a8" font-family="Fredoka, sans-serif" font-size="22" font-weight="600" letter-spacing=".3">
+            <textPath href="#eyebrow-curve" startOffset="50%" text-anchor="middle" data-typing>Join us as we celebrate the</textPath>
+          </text>
+        </svg>
+        <h1 class="title" id="invitation-title"><span data-typing>Christening &amp;</span><span data-typing>1st Birthday</span></h1>
+        <p class="subtitle" data-typing>of our beloved son</p>
+        <p class="name" data-typing>Theo Luca</p>
+      </div>
+
+      <div class="portrait-wrap">
+        <img class="portrait" src="baby.png" alt="Theo Luca dressed for his celebration" />
+        <img class="blue-teddy-cover" src="individual_invitations/blue-teddy.png" alt="" />
+        <img class="cover-teddy" src="teddy.png" alt="" />
+      </div>
+      <button class="page-button" type="button" data-page-target="event-guide" aria-controls="event-guide">
+        View Event Guide <span aria-hidden="true">→</span>
+      </button>
+      <audio id="celebration-audio" preload="auto" src="celebrate.mp3"></audio>
+      <button class="audio-fallback" id="audio-fallback" type="button" aria-controls="celebration-audio" hidden>
+        Tap to play sound
+      </button>
+    </section>
+
+    <section class="panel guide" id="event-guide" aria-labelledby="guide-title" hidden aria-hidden="true">
+      <img class="cloud cloud-top" src="cloud.png" alt="" />
+      <img class="cloud cloud-left" src="cloud.png" alt="" />
+      <img class="cloud cloud-right" src="cloud.png" alt="" />
+      <img class="balloon balloon-one" src="hotair.png" alt="" />
+      <img class="balloon balloon-two" src="balloon.png" alt="" />
+      <button class="back-button" type="button" data-page-target="cover-page" aria-controls="cover-page">
+        <span aria-hidden="true">←</span> Back to cover
+      </button>
+      <audio id="event-audio" preload="auto" src="event.mp3"></audio>
+      <button class="audio-fallback guide-audio-fallback" id="event-audio-fallback" type="button" aria-controls="event-audio" hidden>
+        Tap to play sound
+      </button>
+      <h2 class="guide-title" id="guide-title" data-typing tabindex="-1">Event Guide</h2>
+      <p class="guide-intro" data-typing>We can't wait to celebrate with you!</p>
+
+      <div class="schedule">
+        <article class="event">
+          <div class="event-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 6v12M26 12h12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <path d="M10 28 32 17l22 11v28H10V28Z" fill="#F8FCFE" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M25 56V39a7 7 0 0 1 14 0v17M16 33h7m18 0h7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <p class="event-label" data-typing>First gathering</p>
+            <h3 class="event-name" data-typing>Christening</h3>
+            <p class="event-detail" data-typing>Shrine of Our Lady of Napacpacan, Luna, La Union</p>
+          </div>
+        </article>
+
+        <div class="road-connector" aria-hidden="true">
+          <svg viewBox="0 0 360 100" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 16C50 35 10 34 16 50C24 75 309 30 310 84" stroke="#84878A" stroke-width="24" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            <path d="M50 16C50 35 10 34 16 50C24 75 309 30 310 84" stroke="#AEB1B3" stroke-width="18" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            <path d="M50 16C50 35 10 34 16 50C24 75 309 30 310 84" stroke="#E4E6E7" stroke-width="1.5" stroke-dasharray="1 9" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+          </svg>
+          <img class="road-teddy" src="individual_invitations/blue-teddy.png" alt="" />
+        </div>
+
+        <article class="event">
+          <div class="event-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 39h50l-5 15H12L7 39Z" fill="#B8DCEC" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M14 37 25 25h17l10 12H14Z" fill="#F8FCFE" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M28 25v12m9-12v12M5 57h54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M12 19h8m-4-4v8m34-7h6m-3-3v6" stroke="#88AFC8" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="event-content">
+            <p class="event-label" data-typing>Then let's celebrate</p>
+            <h3 class="event-name" data-typing>Birthday Party</h3>
+            <p class="event-detail" data-typing>At our residence, a few minutes' walk from the church</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="date-block" aria-label="Tuesday, December 29, 2026">
+        <span class="date-month" data-typing>December</span>
+        <span class="date-day" data-typing>29</span>
+        <span class="date-year" data-typing>Tuesday · 2026</span>
+      </div>
+
+      <p class="note">We look forward to sharing this joyful day with you.</p>
+      <img class="guide-teddy" src="teddy.png" alt="" />
+    </section>
+  </main>
+
+  <footer class="footer">With love, Theo Luca &amp; family</footer>
+  <script>
+    const invitation = document.querySelector('.invitation');
+    const celebrationAudio = document.getElementById('celebration-audio');
+    const audioFallback = document.getElementById('audio-fallback');
+    const eventAudio = document.getElementById('event-audio');
+    const eventAudioFallback = document.getElementById('event-audio-fallback');
+    let typingRun = 0;
+
+    function playAudio(audio, fallback, filename) {
+      fallback.hidden = true;
+      const playback = audio.play();
+      if (!playback) return;
+
+      playback.then(() => {
+        fallback.hidden = true;
+      }).catch((error) => {
+        if (error.name === 'NotAllowedError') {
+          fallback.hidden = false;
+          return;
+        }
+        if (error.name === 'AbortError') return;
+
+        fallback.textContent = 'Audio unavailable';
+        fallback.disabled = true;
+        fallback.hidden = false;
+        console.error(`Unable to play ${filename}.`, error);
+      });
+    }
+
+    audioFallback.addEventListener('click', () => playAudio(celebrationAudio, audioFallback, 'celebrate.mp3'));
+    eventAudioFallback.addEventListener('click', () => playAudio(eventAudio, eventAudioFallback, 'event.mp3'));
+
+    function animatePageText(page) {
+      const run = ++typingRun;
+      const elements = [...page.querySelectorAll('[data-typing]')];
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const textItems = elements.map((element) => {
+        const text = element.dataset.fullText || element.textContent;
+        element.dataset.fullText = text;
+        element.setAttribute('aria-label', text);
+        element.textContent = prefersReducedMotion ? text : '';
+        return { element, text };
+      });
+
+      if (prefersReducedMotion) return;
+
+      let itemIndex = 0;
+      let characterIndex = 0;
+      const typeNextCharacter = () => {
+        if (run !== typingRun) return;
+        const item = textItems[itemIndex];
+        if (!item) return;
+
+        item.element.textContent = item.text.slice(0, ++characterIndex);
+        if (characterIndex >= item.text.length) {
+          itemIndex++;
+          characterIndex = 0;
+          window.setTimeout(typeNextCharacter, 75);
+        } else {
+          window.setTimeout(typeNextCharacter, 18);
+        }
+      };
+      typeNextCharacter();
+    }
+
+    invitation.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-page-target]');
+      if (!button) return;
+
+      const currentPage = invitation.querySelector('.panel:not([hidden])');
+      const nextPage = document.getElementById(button.dataset.pageTarget);
+      if (!currentPage || !nextPage || currentPage === nextPage) return;
+
+      if (currentPage.id === 'cover-page') {
+        celebrationAudio.pause();
+        celebrationAudio.currentTime = 0;
+      } else if (currentPage.id === 'event-guide') {
+        eventAudio.pause();
+        eventAudio.currentTime = 0;
+      }
+
+      currentPage.hidden = true;
+      currentPage.setAttribute('aria-hidden', 'true');
+      currentPage.classList.remove('is-entering');
+      nextPage.hidden = false;
+      nextPage.setAttribute('aria-hidden', 'false');
+      nextPage.classList.add('is-entering');
+
+      const focusTarget = nextPage.querySelector('.guide-title, [data-page-target]');
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+      animatePageText(nextPage);
+      if (nextPage.id === 'cover-page') playAudio(celebrationAudio, audioFallback, 'celebrate.mp3');
+      if (nextPage.id === 'event-guide') playAudio(eventAudio, eventAudioFallback, 'event.mp3');
+    });
+
+    animatePageText(document.getElementById('cover-page'));
+    playAudio(celebrationAudio, audioFallback, 'celebrate.mp3');
+  </script>
+</body>
+</html>
