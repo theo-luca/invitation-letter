@@ -39,6 +39,22 @@
     .letter .salutation { color: #8d6b78; }
     .listen { margin-top: 10px; }
     .note { min-height: 1.4em; margin: 12px 0 0; color: #8b777f; font: 13px Arial, sans-serif; }
+    .event-guide {
+      margin-top: 28px; padding-top: 24px; border-top: 1px solid #e9deda;
+      text-align: left;
+    }
+    .event-guide h2 {
+      margin: 0 0 8px; color: #8d6b78; font-size: clamp(24px, 5vw, 30px);
+      font-weight: 500; text-align: center;
+    }
+    .event-guide > p { text-align: center; }
+    .event-detail {
+      margin: 14px 0; padding: 14px; border: 1px solid #e9deda;
+      border-radius: 14px; background: #fffdfd;
+    }
+    .event-detail p { margin: 0 0 6px; }
+    .event-detail p:last-child { margin-bottom: 0; }
+    .event-guide .listen { display: block; margin: 12px auto 0; }
     @media (max-width: 430px) { .name-form { flex-direction: column; } }
   </style>
 </head>
@@ -58,11 +74,27 @@
     </article>
     <button class="listen" id="listenButton" type="button">Listen to my invitation</button>
     <p class="note" id="note" aria-live="polite"></p>
+    <section class="event-guide" aria-labelledby="eventGuideHeading">
+      <h2 id="eventGuideHeading">Event Guide</h2>
+      <p>We can't wait to celebrate with you!</p>
+      <div class="event-detail">
+        <p><strong>First gathering: Christening</strong></p>
+        <p>Shrine of Our Lady of Napacpacan, Luna, La Union</p>
+      </div>
+      <div class="event-detail">
+        <p><strong>Then let's celebrate: Birthday Party</strong></p>
+        <p>At our residence, a few minutes' walk from the church</p>
+      </div>
+      <p><strong>Tuesday, December 29, 2026</strong></p>
+      <button class="listen" id="eventGuideButton" type="button">Listen to the event guide</button>
+      <p class="note" id="eventGuideNote" aria-live="polite"></p>
+    </section>
   </main>
   <script>
     const input = document.getElementById('nameInput');
     const salutation = document.getElementById('salutation');
     const note = document.getElementById('note');
+    const eventGuideNote = document.getElementById('eventGuideNote');
     function setName(name) {
       const clean = (name || '').trim();
       salutation.textContent = clean ? 'Dear po ' + clean + ',' : 'Dear po special person,';
@@ -96,10 +128,10 @@
       });
     }
 
-    async function speak() {
+    async function playMessage(source, statusNote, fallbackMessage, failureMessage, label) {
       stopInvitationAudio();
       if (invitationSpeechChannel) invitationSpeechChannel.postMessage('stop');
-      const audio = new Audio('individual_invitations/baptism.mp3');
+      const audio = new Audio(source);
       activeInvitationAudio = audio;
       audio.addEventListener('ended', () => {
         if (activeInvitationAudio === audio) activeInvitationAudio = null;
@@ -107,18 +139,37 @@
 
       try {
         await audio.play();
-        note.textContent = '';
+        statusNote.textContent = '';
       } catch (error) {
         if (error.name === 'AbortError') return;
         if (error.name === 'NotAllowedError') {
-          note.textContent = 'Tap “Listen to my invitation” to hear the message.';
+          statusNote.textContent = fallbackMessage;
           return;
         }
-        note.textContent = 'The invitation audio could not be played.';
-        console.warn('Invitation audio failed:', error);
+        statusNote.textContent = failureMessage;
+        console.warn(`${label} audio failed:`, error);
       }
     }
+    function speak() {
+      return playMessage(
+        'individual_invitations/baptism.mp3',
+        note,
+        'Tap “Listen to my invitation” to hear the message.',
+        'The invitation audio could not be played.',
+        'Invitation'
+      );
+    }
+    function speakEventGuide() {
+      return playMessage(
+        'event.mp3',
+        eventGuideNote,
+        'Tap “Listen to the event guide” to hear the details.',
+        'The event guide audio could not be played.',
+        'Event guide'
+      );
+    }
     document.getElementById('listenButton').addEventListener('click', speak);
+    document.getElementById('eventGuideButton').addEventListener('click', speakEventGuide);
     window.addEventListener('load', () => {
       speak();
     });
